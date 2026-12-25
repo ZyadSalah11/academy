@@ -1,5 +1,5 @@
 {
-  "_comment": "بيانات دروس أكاديمية أبو أنس. لإضافة درس جديد: انسخ أي عنصر وعدّل الحقول، وضع ملف الصوت في media/ أو الكتاب في books/ أو الفيديو في media/، واكتب مساره في file. type: audio أو video أو pdf. pinned: true يثبّت الدرس أول قسمه دائمًا. published: false يخفي الدرس. duration: مدة الدرس الصوتي بالثواني (اختيارية، لعرض شريط تقدم الاستماع قبل التشغيل). academy.contact: روابط التواصل التي تظهر في صفحة الإعدادات، املأ ما تريد إظهاره واترك الباقي فارغًا. pdf: مسار ملف PDF يظهر زره بجانب الدرس الصوتي (اختياري، والافتراضي كتاب منهج السالكين).",
+  "_comment": "بيانات دروس أكاديمية أبو أنس. لإضافة درس جديد: انسخ أي عنصر وعدّل الحقول، وضع ملف الصوت في media/ أو الكتاب في books/ أو الفيديو في media/، واكتب مساره في file. type: audio أو video أو pdf. pinned: true يثبّت الدرس أول قسمه دائمًا. published: false يخفي الدرس. duration: مدة الدرس الصوتي بالثواني (اختيارية، لعرض شريط تقدم الاستماع قبل التشغيل). academy.contact: روابط التواصل التي تظهر في صفحة الإعدادات، املأ ما تريد إظهاره واترك الباقي فارغًا. pdf: مسار ملف PDF الخاص بالدرس الصوتي نفسه (اختياري). يظهر زر PDF بجانب الدرس فقط عند وجود هذا الحقل، ويفتح ملف الشرح الخاص بهذا الدرس.",
   "academy": {
     "name": "أكاديمية أبو أنس",
     "about": "أكاديمية أبو أنس للقرآن الكريم والتحفيظ والتجويد واللغة العربية والمواد الشرعية. تعليم أونلاين للأطفال والكبار مع متابعة وتقارير.",
@@ -17,7 +17,6 @@
       "category": "فقه",
       "description": "",
       "file": "media/fiqh-intro-1.m4a",
-      "pdf": "books/manhaj-al-salikin.pdf",
       "id": "fiqh-intro-1",
       "pinned": false,
       "published": true,
@@ -29,7 +28,6 @@
       "category": "فقه",
       "description": "",
       "file": "media/fiqh-intro-2.m4a",
-      "pdf": "books/manhaj-al-salikin.pdf",
       "id": "fiqh-intro-2",
       "pinned": false,
       "published": true,
@@ -41,7 +39,6 @@
       "category": "فقه",
       "description": "",
       "file": "media/fiqh-intro-3.m4a",
-      "pdf": "books/manhaj-al-salikin.pdf",
       "id": "fiqh-intro-3",
       "pinned": false,
       "published": true,
