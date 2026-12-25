@@ -23,7 +23,7 @@
       "title": "مدخل علم الفقه: نبذة عن الأئمة الأربعة (١)",
       "type": "audio",
       "duration": 2612,
-      "pdf": "books/fiqh-intro-1.pdf"
+      "pdf": "books/fiqh-intro-1-2.pdf"
     },
     {
       "category": "فقه",
@@ -34,7 +34,8 @@
       "published": true,
       "title": "مدخل علم الفقه: نبذة عن الأئمة الأربعة (٢)",
       "type": "audio",
-      "duration": 1805
+      "duration": 1805,
+      "pdf": "books/fiqh-intro-1-2.pdf"
     },
     {
       "category": "فقه",
