@@ -1,147 +1,159 @@
 {
-  "_comment": "بيانات دروس أكاديمية أبو أنس. لإضافة درس جديد: انسخ أي عنصر وعدّل الحقول، وضع ملف الصوت في media/ أو الكتاب في books/ أو الفيديو في media/، واكتب مساره في file. type: audio أو video أو pdf. pinned: true يثبّت الدرس أول قسمه دائمًا. published: false يخفي الدرس. duration: مدة الدرس الصوتي بالثواني (اختيارية، لعرض شريط تقدم الاستماع قبل التشغيل). academy.contact: روابط التواصل التي تظهر في صفحة الإعدادات، املأ ما تريد إظهاره واترك الباقي فارغًا. pdf: مسار ملف PDF الخاص بالدرس الصوتي نفسه (اختياري). زر «PDF الشرح» يظهر بجانب الدرس الصوتي فقط عند وجود هذا الحقل ويفتح ملف الشرح الخاص بهذا الدرس، والدرس بلا ملف لا يظهر له أي زر PDF. summaryVideo: معرّف درس الفيديو المختصر المرتبط بالدرس الصوتي (اختياري). زر «فيديو مختصر» يظهر بجانب الدرس الصوتي فقط عند وجود هذا الحقل وينقل الطالب إلى درس الفيديو المرتبط ويفتحه، ويظهر في بطاقة الفيديو زر «الشرح الصوتي» للرجوع إلى الدرس الصوتي.",
-  "academy": {
-    "name": "أكاديمية أبو أنس",
-    "about": "أكاديمية أبو أنس للقرآن الكريم والتحفيظ والتجويد واللغة العربية والمواد الشرعية. تعليم أونلاين للأطفال والكبار مع متابعة وتقارير.",
-    "contact": {
-      "whatsapp": "",
-      "telegram": "",
-      "youtube": "",
-      "facebook": "",
-      "instagram": "",
-      "email": ""
-    }
+ "_comment": "بيانات دروس أكاديمية أبو أنس. لإضافة درس جديد: انسخ أي عنصر وعدّل الحقول، وضع ملف الصوت في media/ أو الكتاب في books/ أو الفيديو في media/، واكتب مساره في file. type: audio أو video أو pdf. pinned: true يثبّت الدرس أول قسمه دائمًا. published: false يخفي الدرس. duration: مدة الدرس الصوتي بالثواني (اختيارية، لعرض شريط تقدم الاستماع قبل التشغيل). academy.contact: روابط التواصل التي تظهر في صفحة الإعدادات، املأ ما تريد إظهاره واترك الباقي فارغًا. pdf: مسار ملف PDF الخاص بالدرس الصوتي نفسه (اختياري). زر «PDF الشرح» يظهر بجانب الدرس الصوتي فقط عند وجود هذا الحقل ويفتح ملف الشرح الخاص بهذا الدرس، والدرس بلا ملف لا يظهر له أي زر PDF. summaryVideo: معرّف درس الفيديو المختصر المرتبط بالدرس الصوتي (اختياري). زر «فيديو مختصر» يظهر بجانب الدرس الصوتي فقط عند وجود هذا الحقل وينقل الطالب إلى درس الفيديو المرتبط ويفتحه، ويظهر في بطاقة الفيديو زر «الشرح الصوتي» للرجوع إلى الدرس الصوتي.",
+ "academy": {
+  "name": "أكاديمية أبو أنس",
+  "about": "أكاديمية أبو أنس للقرآن الكريم والتحفيظ والتجويد واللغة العربية والمواد الشرعية. تعليم أونلاين للأطفال والكبار مع متابعة وتقارير.",
+  "contact": {
+   "whatsapp": "",
+   "telegram": "",
+   "youtube": "",
+   "facebook": "",
+   "instagram": "",
+   "email": ""
+  }
+ },
+ "lessons": [
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-1.m4a",
+   "id": "fiqh-intro-1",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل علم الفقه: نبذة عن الأئمة الأربعة (١)",
+   "type": "audio",
+   "duration": 2612,
+   "pdf": "books/fiqh-intro-1-2.pdf",
+   "summaryVideo": "fiqh-intro-2-summary"
   },
-  "lessons": [
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-1.m4a",
-      "id": "fiqh-intro-1",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل علم الفقه: نبذة عن الأئمة الأربعة (١)",
-      "type": "audio",
-      "duration": 2612,
-      "pdf": "books/fiqh-intro-1-2.pdf",
-      "summaryVideo": "fiqh-intro-2-summary"
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-2.m4a",
-      "id": "fiqh-intro-2",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل علم الفقه: نبذة عن الأئمة الأربعة (٢)",
-      "type": "audio",
-      "duration": 1805,
-      "pdf": "books/fiqh-intro-1-2.pdf",
-      "summaryVideo": "fiqh-intro-2-summary"
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-3.m4a",
-      "id": "fiqh-intro-3",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل الفقه (٣): نبذة عن حياة المصنف",
-      "type": "audio",
-      "duration": 3543,
-      "pdf": "books/fiqh-intro-3.pdf",
-      "summaryVideo": "fiqh-intro-3-animation"
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-4.m4a",
-      "id": "fiqh-intro-4",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل الفقه (٤): أنواع الخلاف وسبب اختلاف العلماء",
-      "type": "audio",
-      "duration": 2804,
-      "pdf": "books/fiqh-intro-4.pdf",
-      "summaryVideo": "fiqh-intro-4-video"
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-4-continuation.m4a",
-      "id": "fiqh-intro-4-continuation",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل الفقه (٤): تكملة اختلاف العلماء",
-      "type": "audio",
-      "duration": 1870,
-      "pdf": "books/fiqh-intro-4-continuation.pdf",
-      "summaryVideo": "fiqh-intro-4-continuation-video"
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-2-summary.mp4",
-      "id": "fiqh-intro-2-summary",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل الفقه: مختصر شرح الدرس الثاني",
-      "type": "video",
-      "duration": 652
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-3-animation.mp4",
-      "id": "fiqh-intro-3-animation",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل الفقه (٣): فيديو أنيميشن — نبذة عن حياة المصنف",
-      "type": "video",
-      "duration": 1397
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-4-video.mp4",
-      "id": "fiqh-intro-4-video",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل الفقه (٤): فيديو بداية اختلاف العلماء",
-      "type": "video",
-      "duration": 1562
-    },
-    {
-      "category": "فقه",
-      "description": "",
-      "file": "media/fiqh-intro-4-continuation-video.mp4",
-      "id": "fiqh-intro-4-continuation-video",
-      "pinned": false,
-      "published": true,
-      "title": "مدخل الفقه (٤): فيديو تكملة اختلاف العلماء",
-      "type": "video",
-      "duration": 1573
-    },
-    {
-      "category": "فقه",
-      "description": "الكتاب المعتمد لشرح الفقه، للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.",
-      "file": "books/manhaj-al-salikin.pdf",
-      "id": "manhaj-al-salikin",
-      "pinned": true,
-      "published": true,
-      "title": "منهج السالكين وتوضيح الفقه في الدين",
-      "type": "pdf"
-    },
-    {
-      "_note": "هذا الملف رفعه صاحب الأكاديمية داخل نسخة الموقع الأولى ولم يكن متاحًا محليًا وقت تجهيز نسخة GitHub. عند توفر الملف: ضعه في books/ واكتب مساره في file وغيّر published إلى true.",
-      "category": "فقه",
-      "description": "",
-      "file": null,
-      "id": "fiqh-intro-pdf-missing",
-      "pinned": false,
-      "published": false,
-      "title": "مدخل علم الفقه pdf : الائمه الاربعه وكيف تكور في عصرهم",
-      "type": "pdf"
-    }
-  ]
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-2.m4a",
+   "id": "fiqh-intro-2",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل علم الفقه: نبذة عن الأئمة الأربعة (٢)",
+   "type": "audio",
+   "duration": 1805,
+   "pdf": "books/fiqh-intro-1-2.pdf",
+   "summaryVideo": "fiqh-intro-2-summary"
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-3.m4a",
+   "id": "fiqh-intro-3",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل الفقه (٣): نبذة عن حياة المصنف",
+   "type": "audio",
+   "duration": 3543,
+   "pdf": "books/fiqh-intro-3.pdf",
+   "summaryVideo": "fiqh-intro-3-animation"
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-4.m4a",
+   "id": "fiqh-intro-4",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل الفقه (٤): أنواع الخلاف وسبب اختلاف العلماء",
+   "type": "audio",
+   "duration": 2804,
+   "pdf": "books/fiqh-intro-4.pdf",
+   "summaryVideo": "fiqh-intro-4-video"
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-4-continuation.m4a",
+   "id": "fiqh-intro-4-continuation",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل الفقه (٤): تكملة اختلاف العلماء",
+   "type": "audio",
+   "duration": 1870,
+   "pdf": "books/fiqh-intro-4-continuation.pdf",
+   "summaryVideo": "fiqh-intro-4-continuation-video"
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/tahara-1.m4a",
+   "id": "tahara-1",
+   "pinned": false,
+   "published": true,
+   "title": "بداية الفقه: شرح درس الطهارة (١)",
+   "type": "audio",
+   "duration": 3110,
+   "pdf": "books/tahara-1.pdf"
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-2-summary.mp4",
+   "id": "fiqh-intro-2-summary",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل الفقه: مختصر شرح الدرس الثاني",
+   "type": "video",
+   "duration": 652
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-3-animation.mp4",
+   "id": "fiqh-intro-3-animation",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل الفقه (٣): فيديو أنيميشن — نبذة عن حياة المصنف",
+   "type": "video",
+   "duration": 1397
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-4-video.mp4",
+   "id": "fiqh-intro-4-video",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل الفقه (٤): فيديو بداية اختلاف العلماء",
+   "type": "video",
+   "duration": 1562
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/fiqh-intro-4-continuation-video.mp4",
+   "id": "fiqh-intro-4-continuation-video",
+   "pinned": false,
+   "published": true,
+   "title": "مدخل الفقه (٤): فيديو تكملة اختلاف العلماء",
+   "type": "video",
+   "duration": 1573
+  },
+  {
+   "category": "فقه",
+   "description": "الكتاب المعتمد لشرح الفقه، للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.",
+   "file": "books/manhaj-al-salikin.pdf",
+   "id": "manhaj-al-salikin",
+   "pinned": true,
+   "published": true,
+   "title": "منهج السالكين وتوضيح الفقه في الدين",
+   "type": "pdf"
+  },
+  {
+   "_note": "هذا الملف رفعه صاحب الأكاديمية داخل نسخة الموقع الأولى ولم يكن متاحًا محليًا وقت تجهيز نسخة GitHub. عند توفر الملف: ضعه في books/ واكتب مساره في file وغيّر published إلى true.",
+   "category": "فقه",
+   "description": "",
+   "file": null,
+   "id": "fiqh-intro-pdf-missing",
+   "pinned": false,
+   "published": false,
+   "title": "مدخل علم الفقه pdf : الائمه الاربعه وكيف تكور في عصرهم",
+   "type": "pdf"
+  }
+ ]
 }
