@@ -88,7 +88,8 @@
    "title": "بداية الفقه: شرح درس الطهارة (١)",
    "type": "audio",
    "duration": 3110,
-   "pdf": "books/tahara-1.pdf"
+   "pdf": "books/tahara-1.pdf",
+   "summaryVideo": "tahara-1-video"
   },
   {
    "category": "فقه",
@@ -133,6 +134,17 @@
    "title": "مدخل الفقه (٤): فيديو تكملة اختلاف العلماء",
    "type": "video",
    "duration": 1573
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/tahara-1-video.mp4",
+   "id": "tahara-1-video",
+   "pinned": false,
+   "published": true,
+   "title": "بداية الفقه: فيديو مختصر شرح درس الطهارة (١)",
+   "type": "video",
+   "duration": 1239
   },
   {
    "category": "فقه",
