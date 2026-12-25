@@ -50,9 +50,10 @@ header h1{margin:12px 0 6px;font-size:clamp(32px,8vw,46px);line-height:1.25;colo
 .subjects{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold2);font-weight:700;font-size:clamp(16px,4.4vw,21px)}
 .subjects::before,.subjects::after{content:"";height:1px;width:min(18vw,120px);background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
 .hero-about{margin:10px auto 0;max-width:620px;line-height:1.85;color:#dff0ec;font-size:15px}
-.install-bar{display:none;padding:16px 0 2px;text-align:center}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap;max-width:100%}
+.install-bar{display:none;text-align:center}
 .install-bar.show{display:block}
-#installBtn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));border:2px solid var(--gold2);color:#231a02;font-weight:800;font-size:17px;line-height:1.4;border-radius:999px;padding:11px 38px;cursor:pointer;white-space:nowrap;max-width:100%;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+#installBtn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));border:2px solid var(--gold2);color:#231a02;font-weight:800;font-size:16px;line-height:1.4;border-radius:999px;padding:10px 22px;cursor:pointer;white-space:nowrap;max-width:100%;box-shadow:0 8px 22px rgba(0,0,0,.22)}
 main{max-width:880px;margin:0 auto;padding:18px 14px 28px;font-size:var(--fs)}
 .view[hidden]{display:none!important}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
@@ -67,8 +68,12 @@ main{max-width:880px;margin:0 auto;padding:18px 14px 28px;font-size:var(--fs)}
 .benefit-main{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin-top:12px}
 .benefit-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.45);color:#8a6d14;flex:0 0 auto}
 .benefit-icon svg{width:34px;height:34px}
-.benefit blockquote{margin:0;font-size:clamp(21px,5.6vw,30px);font-weight:800;line-height:1.7}
-.benefit-source{margin-top:4px;color:#66551f;font-size:.95em}
+.benefit blockquote{margin:0;font-size:clamp(21px,5.6vw,30px);font-weight:800;line-height:1.75;overflow-wrap:break-word}
+.benefit blockquote.long{font-size:clamp(18px,4.8vw,24px);line-height:1.85}
+.benefit blockquote.very-long{font-size:clamp(16.5px,4.3vw,21px);line-height:1.9}
+.benefit-source{margin-top:7px;color:#66551f;font-size:.95em;line-height:1.8;font-weight:700}
+.saved-hadith{margin-bottom:14px}
+.benefit-remove{position:relative;z-index:1;margin-top:14px}
 .benefit-actions{position:relative;z-index:1;display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .round-action{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(120,92,20,.35);background:rgba(255,255,255,.48);color:#17302d;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
 .round-action svg{width:19px;height:19px}
@@ -114,15 +119,6 @@ html[data-theme="light"] .section-card .sec-icon{color:#8a6d14}
 .type-badge,.cat{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75em;font-weight:700}
 .type-badge{background:var(--teal);color:#fff;margin-inline-end:6px}
 .cat{background:var(--chip);color:var(--muted)}
-.quiz-options{display:grid;gap:10px;margin-top:14px}
-.quiz-option{width:100%;text-align:start;background:var(--card2);border:1.5px solid var(--border);color:var(--text);border-radius:16px;padding:13px 16px;cursor:pointer;line-height:1.7}
-.quiz-option:hover:not(:disabled){border-color:var(--gold)}
-.quiz-option.correct{background:#dcefe4;border-color:#2e7d5b;color:#123d2c;font-weight:800}
-.quiz-option.wrong{background:#fbe9e7;border-color:#c65a4e;color:#6d2119;font-weight:800}
-html[data-theme="dark"] .quiz-option.correct{background:#123d2c;color:#dff5e8}
-html[data-theme="dark"] .quiz-option.wrong{background:#47211d;color:#ffe1dc}
-.quiz-feedback{margin-top:14px;border-radius:16px;padding:13px 16px;line-height:1.85;background:var(--chip);color:var(--text)}
-.quiz-feedback[hidden]{display:none}
 .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow)}
 .card.pinned{border:2px solid var(--gold)}
 .card h3{margin:7px 0 6px;font-size:1.19em;line-height:1.65}
@@ -182,7 +178,9 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:560px){
   header{padding:24px 14px 22px}
-  header img.logo{width:104px;height:104px}
+  header img.logo{width:84px;height:84px;border-radius:21px}
+  .logo-row{gap:10px}
+  #installBtn{font-size:15px;padding:9px 14px}
   main{padding-inline:12px}
   .benefit{padding-inline:15px}
   .benefit-main{align-items:flex-start}
@@ -197,7 +195,6 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   .recent-card{grid-template-columns:auto 1fr;gap:12px}
   .recent-thumb{width:72px;height:72px}
   .recent-arrow{display:none}
-  #installBtn{width:100%;max-width:340px;padding-inline:16px}
 }
 </style>
 </head>
@@ -208,13 +205,15 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <path d="M74 30h4v28h-4zM252 30h4v28h-4zM162 18h4v28h-4z"/>
   </svg>
   <div class="hero-inner">
-    <img class="logo" src="icons/logo.png" alt="شعار أكاديمية أبو أنس">
+    <div class="logo-row">
+      <img class="logo" src="icons/logo.png" alt="شعار أكاديمية أبو أنس">
+      <div class="install-bar" id="installBar">
+        <button id="installBtn" type="button">ثبّت التطبيق</button>
+      </div>
+    </div>
     <h1>أكاديمية أبو أنس</h1>
     <div class="subjects"><span>قرآن كريم</span><span>•</span><span>تجويد</span><span>•</span><span>مواد شرعية</span></div>
     <p class="hero-about">تعليم أونلاين للأطفال والكبار مع متابعة وتقارير، ودروس مرتبة حسب تسلسل الشرح.</p>
-    <div class="install-bar" id="installBar">
-      <button id="installBtn" type="button">ثبّت التطبيق</button>
-    </div>
   </div>
 </header>
 
@@ -226,8 +225,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.5h6c0-1.1.3-1.9 1-2.5A6 6 0 0 0 12 3Z"/><path d="M12 1v1M4.2 4.2l.7.7M19.8 4.2l-.7.7M2 12h1M21 12h1"/></svg>
       </div>
       <div>
-        <blockquote>«الأصل في العبادات التوقيف»</blockquote>
-        <div class="benefit-source">قاعدة شرعية</div>
+        <blockquote id="benefitText">«خيركم من تعلم القرآن وعلمه»</blockquote>
+        <div class="benefit-source" id="benefitSource">رواه عثمان بن عفان رضي الله عنه — صحيح البخاري (5027)</div>
       </div>
     </div>
     <div class="benefit-actions">
@@ -277,11 +276,6 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   </div>
   <section class="recent-list" id="recentList"></section>
 
-  <div class="section-head">
-    <span class="head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9.5 9a2.7 2.7 0 1 1 4.4 2c-1 .7-1.9 1.2-1.9 2.6"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></span>
-    <div><h2>سؤال اليوم</h2><p>من محتوى الدروس الحالية</p></div>
-  </div>
-  <section class="panel" id="quizCard"></section>
 </main>
 
 <main id="favoritesView" class="view" hidden>
@@ -519,8 +513,7 @@ function render(){
   renderContinue();
   renderRecent();
   renderProgress();
-  renderBenefitState();
-  renderQuiz();
+  renderDailyBenefit();
 }
 
 // التقدم للصوتيات فقط: الكتب والفيديو لا يدخلون في الحساب
@@ -635,99 +628,80 @@ function renderRecent(){
     gotoLesson(lessons.find(l => l.id === b.dataset.recent)));
 }
 
-// فائدة اليوم: مشاركة وحفظ فعليان على الجهاز
-const BENEFIT_TEXT = "فائدة اليوم من أكاديمية أبو أنس: «الأصل في العبادات التوقيف» — قاعدة شرعية.";
-function renderBenefitState(){
-  const saved = !!store.get("dailyBenefitSaved", false);
-  const btn = $("#saveBenefitBtn");
-  if (!btn) return;
-  btn.classList.toggle("on", saved);
-  btn.setAttribute("aria-pressed", String(saved));
-  btn.querySelector("span").textContent = saved ? "محفوظة" : "حفظ";
+// فائدة اليوم: حديث صحيح يتغير بحسب تاريخ جهاز الطالب المحلي
+const DAILY_HADITHS = [
+  {text:"خيركم من تعلم القرآن وعلمه", narrator:"عثمان بن عفان رضي الله عنه", source:"صحيح البخاري (5027)"},
+  {text:"من يرد الله به خيرًا يفقهه في الدين، وإنما أنا قاسم والله يعطي، ولن تزال هذه الأمة قائمة على أمر الله، لا يضرهم من خالفهم حتى يأتي أمر الله", narrator:"معاوية بن أبي سفيان رضي الله عنه", source:"متفق عليه: البخاري (71) ومسلم (1037)"},
+  {text:"«الدين النصيحة» قلنا: لمن؟ قال: «لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم»", narrator:"تميم الداري رضي الله عنه", source:"صحيح مسلم (55)"},
+  {text:"لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", narrator:"أنس بن مالك رضي الله عنه", source:"متفق عليه: البخاري (13) ومسلم (45)"},
+  {text:"من صلى البردين دخل الجنة", narrator:"أبو موسى الأشعري رضي الله عنه", source:"متفق عليه: البخاري (574) ومسلم (635)"},
+  {text:"سددوا وقاربوا، واعلموا أن لن يدخل أحدكم عمله الجنة، وأن أحب الأعمال أدومها إلى الله وإن قل", narrator:"عائشة أم المؤمنين رضي الله عنها", source:"صحيح البخاري (6464)"},
+  {text:"من دل على خير فله مثل أجر فاعله", narrator:"أبو مسعود الأنصاري رضي الله عنه", source:"صحيح مسلم (1893)"},
+  {text:"من غدا إلى المسجد أو راح، أعد الله له في الجنة نزلًا كلما غدا أو راح", narrator:"أبو هريرة رضي الله عنه", source:"متفق عليه: البخاري (662) ومسلم (669)"},
+  {text:"كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله العظيم، سبحان الله وبحمده", narrator:"أبو هريرة رضي الله عنه", source:"متفق عليه: البخاري (6406) ومسلم (2694)"},
+  {text:"من قال: سبحان الله وبحمده، في يوم مائة مرة، حطت خطاياه وإن كانت مثل زبد البحر", narrator:"أبو هريرة رضي الله عنه", source:"متفق عليه: البخاري (6405) ومسلم (2691)"},
+  {text:"اقرؤوا القرآن، فإنه يأتي يوم القيامة شفيعًا لأصحابه. اقرؤوا الزهراوين: البقرة وسورة آل عمران، فإنهما تأتيان يوم القيامة كأنهما غمامتان، أو كأنهما غيايتان، أو كأنهما فرقان من طير صواف، تحاجان عن أصحابهما. اقرؤوا سورة البقرة، فإن أخذها بركة، وتركها حسرة، ولا تستطيعها البطلة", narrator:"أبو أمامة الباهلي رضي الله عنه", source:"صحيح مسلم (804)"},
+  {text:"الطهور شطر الإيمان، والحمد لله تملأ الميزان، وسبحان الله والحمد لله تملآن أو تملأ ما بين السماوات والأرض، والصلاة نور، والصدقة برهان، والصبر ضياء، والقرآن حجة لك أو عليك، كل الناس يغدو فبائع نفسه فمعتقها أو موبقها", narrator:"أبو مالك الأشعري رضي الله عنه", source:"صحيح مسلم (223)"},
+  {text:"لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحب إلي مما طلعت عليه الشمس", narrator:"أبو هريرة رضي الله عنه", source:"صحيح مسلم (2695)"},
+  {text:"صلاة الجماعة تفضل صلاة الفذ بسبع وعشرين درجة", narrator:"عبد الله بن عمر رضي الله عنهما", source:"متفق عليه: البخاري (645) ومسلم (650)"}
+];
+function dailyHadith(date = new Date()){
+  const localDay = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  const index = ((localDay % DAILY_HADITHS.length) + DAILY_HADITHS.length) % DAILY_HADITHS.length;
+  return {index, ...DAILY_HADITHS[index]};
+}
+function savedHadiths(){
+  // الحالة القديمة كانت مجرد علامة حفظ لفائدة بلا مصدر؛ لا نعرضها بعد الآن
+  if (store.get("dailyBenefitSaved", false) === true) store.set("dailyBenefitSaved", false);
+  const saved = store.get("savedHadiths", []);
+  return Array.isArray(saved) ? saved.filter(h => h && h.text && h.narrator && h.source) : [];
+}
+function benefitShareText(h = dailyHadith()){
+  return `فائدة اليوم من أكاديمية أبو أنس:\nقال رسول الله ﷺ: «${h.text}»\nرواه ${h.narrator} — ${h.source}`;
+}
+function renderDailyBenefit(){
+  const h = dailyHadith();
+  const textEl = $("#benefitText"), sourceEl = $("#benefitSource"), btn = $("#saveBenefitBtn");
+  if (textEl){
+    textEl.textContent = h.index === 2 ? h.text : `«${h.text}»`;
+    textEl.classList.toggle("very-long", h.text.length > 180);
+    textEl.classList.toggle("long", h.text.length > 110 && h.text.length <= 180);
+  }
+  if (sourceEl) sourceEl.textContent = `رواه ${h.narrator} — ${h.source}`;
+  if (btn){
+    const saved = savedHadiths().some(x => x.index === h.index && x.text === h.text);
+    btn.classList.toggle("on", saved);
+    btn.setAttribute("aria-pressed", String(saved));
+    btn.querySelector("span").textContent = saved ? "محفوظة" : "حفظ";
+  }
 }
 $("#shareBenefitBtn").onclick = async () => {
-  const shareData = {title:"فائدة اليوم — أكاديمية أبو أنس", text:BENEFIT_TEXT, url:location.href};
+  const text = benefitShareText();
+  const shareData = {title:"فائدة اليوم — أكاديمية أبو أنس", text, url:location.href};
   try {
     if (navigator.share) { await navigator.share(shareData); return; }
     throw new Error("share unavailable");
   } catch (err) {
     if (err && err.name === "AbortError") return;
     try {
-      await navigator.clipboard.writeText(`${BENEFIT_TEXT}\n${location.href}`);
-      showToast("اتنسخت الفائدة، الصقها في أي مكان للمشاركة");
+      await navigator.clipboard.writeText(`${text}\n${location.href}`);
+      showToast("اتنسخ الحديث، الصقه في أي مكان للمشاركة");
     } catch {
       showToast("تعذّرت المشاركة على هذا الجهاز");
     }
   }
 };
 $("#saveBenefitBtn").onclick = () => {
-  const saved = !store.get("dailyBenefitSaved", false);
-  store.set("dailyBenefitSaved", saved);
-  renderBenefitState();
+  const h = dailyHadith();
+  const saved = savedHadiths();
+  const exists = saved.some(x => x.index === h.index && x.text === h.text);
+  store.set("savedHadiths", exists
+    ? saved.filter(x => !(x.index === h.index && x.text === h.text))
+    : [{index:h.index, text:h.text, narrator:h.narrator, source:h.source, savedAt:new Date().toISOString()}, ...saved]);
+  renderDailyBenefit();
   if (currentView === "favorites") renderFavorites();
-  showToast(saved ? "اتحفظت الفائدة في المفضلة" : "اتشالت الفائدة من المحفوظة");
+  showToast(exists ? "اتشال الحديث من المحفوظة" : "اتحفظ الحديث في المفضلة");
 };
-
-// سؤال اليوم من محتوى الدروس الحالية فقط
-const QUIZ_QUESTIONS = [
-  {
-    q:"من مصنّف كتاب «منهج السالكين وتوضيح الفقه في الدين»؟",
-    options:["عبد الرحمن بن ناصر السعدي","ابن تيمية","النووي","ابن القيم"],
-    answer:0,
-    explain:"الكتاب المعتمد في شرح الفقه على الموقع من تأليف الشيخ عبد الرحمن بن ناصر السعدي رحمه الله."
-  },
-  {
-    q:"الدرسان الصوتيان الأول والثاني من مدخل علم الفقه يقدّمان نبذة عن من؟",
-    options:["الأئمة الأربعة","الخلفاء الراشدين","أصحاب السنن","المفسرين"],
-    answer:0,
-    explain:"عنوان الدرسين: «نبذة عن الأئمة الأربعة»."
-  },
-  {
-    q:"أي نوعين من الخلاف وردا في درس تكملة اختلاف العلماء؟",
-    options:["الخلاف السائغ وخلاف التنوع","خلاف الأصول وخلاف الفروع فقط","الخلاف اللفظي وخلاف القراءات","خلاف الرواية وخلاف الدراية"],
-    answer:0,
-    explain:"تناولت التكملة الخلاف السائغ وخلاف التنوع ضمن أسباب اختلاف العلماء."
-  },
-  {
-    q:"فيديو مختصر شرح الدرس الثاني مرتبط على الموقع بأي درسين صوتيين؟",
-    options:["الدرسين الأول والثاني","الدرس الثالث فقط","الدرس الرابع وتكملته","لا يرتبط بأي درس صوتي"],
-    answer:0,
-    explain:"المختصر يشمل الدرسين الأول والثاني، لذلك يظهر زره بجانب كليهما."
-  }
-];
-function todayKey(){
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-function todaysQuestion(){
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const day = Math.floor((now - start) / 86400000);
-  return {index: day % QUIZ_QUESTIONS.length, question: QUIZ_QUESTIONS[day % QUIZ_QUESTIONS.length]};
-}
-function renderQuiz(){
-  const box = $("#quizCard");
-  if (!box) return;
-  const {index, question} = todaysQuestion();
-  const saved = store.get("quiz", {});
-  const answered = saved.date === todayKey() && saved.qIndex === index && Number.isInteger(saved.answer);
-  box.innerHTML = `
-    <h3 style="margin:0;line-height:1.8">${esc(question.q)}</h3>
-    <div class="quiz-options">
-      ${question.options.map((option, i) => {
-        const cls = answered && i === question.answer ? "correct" : answered && i === saved.answer ? "wrong" : "";
-        return `<button class="quiz-option ${cls}" type="button" data-quiz="${i}" ${answered ? "disabled" : ""}>${esc(option)}</button>`;
-      }).join("")}
-    </div>
-    <div class="quiz-feedback" ${answered ? "" : "hidden"}>
-      ${answered ? `<b>${saved.answer === question.answer ? "إجابة صحيحة، أحسنت." : "إجابة غير صحيحة."}</b><br>${esc(question.explain)}<br><span style="color:var(--muted)">سؤال جديد غدًا بإذن الله.</span>` : ""}
-    </div>`;
-  box.querySelectorAll("[data-quiz]").forEach(b => b.onclick = () => {
-    const answer = Number(b.dataset.quiz);
-    store.set("quiz", {date:todayKey(), qIndex:index, answer});
-    renderQuiz();
-  });
-}
 
 // ملاحظاتي: محفوظة على جهاز الطالب
 function renderNotes(){
@@ -863,17 +837,28 @@ function renderList(){
 }
 
 function renderFavorites(){
-  const savedBenefit = !!store.get("dailyBenefitSaved", false);
-  $("#savedBenefit").innerHTML = savedBenefit ? `
-    <section class="benefit" aria-label="فائدة محفوظة">
-      <div class="benefit-tag">فائدة محفوظة</div>
+  const saved = savedHadiths();
+  $("#savedBenefit").innerHTML = saved.map(h => `
+    <section class="benefit saved-hadith" aria-label="حديث محفوظ">
+      <div class="benefit-tag">حديث محفوظ</div>
       <div class="benefit-main">
         <div class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.5h6c0-1.1.3-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg>
         </div>
-        <div><blockquote>«الأصل في العبادات التوقيف»</blockquote><div class="benefit-source">قاعدة شرعية</div></div>
+        <div>
+          <blockquote class="${h.text.length > 180 ? "very-long" : h.text.length > 110 ? "long" : ""}">${esc(h.index === 2 ? h.text : `«${h.text}»`)}</blockquote>
+          <div class="benefit-source">رواه ${esc(h.narrator)} — ${esc(h.source)}</div>
+        </div>
       </div>
-    </section>` : "";
+      <button class="round-action benefit-remove" type="button" data-remove-hadith="${h.index}">إزالة من المحفوظة</button>
+    </section>`).join("");
+  document.querySelectorAll("[data-remove-hadith]").forEach(b => b.onclick = () => {
+    const index = Number(b.dataset.removeHadith);
+    store.set("savedHadiths", savedHadiths().filter(h => h.index !== index));
+    renderDailyBenefit();
+    renderFavorites();
+    showToast("اتشال الحديث من المحفوظة");
+  });
   const items = lessons.filter(l => fav[l.id]);
   renderCards($("#favList"), items, "fav", true,
     '<div class="empty">لسه ما فيش دروس في المفضلة.<br>اضغط «☆ مفضلة» تحت أي درس وسيظهر هنا.</div>');
@@ -935,11 +920,10 @@ function openLesson(l, ctx = "list"){
   box.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 
-renderBenefitState();
-renderQuiz();
+renderDailyBenefit();
 renderNotes();
 
-// تثبيت التطبيق: الشريط ظاهر دائمًا بالنص الكامل «ثبّت التطبيق»،
+// تثبيت التطبيق: الزر بجانب الشعار وبالنص الكامل «ثبّت التطبيق»،
 // ويختفي فقط عندما يعمل الموقع مثبتًا كتطبيق مستقل فعلًا.
 let deferredPrompt = null;
 const installBtn = $("#installBtn");
