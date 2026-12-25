@@ -66,6 +66,8 @@ nav.tabs button.active{border-color:var(--teal2);background:var(--chip)}
 .btn.on{background:var(--gold);border-color:var(--gold);color:#231a02;font-weight:700}
 .btn.pdf-btn{border:2px solid var(--gold);color:var(--text);font-weight:700;white-space:nowrap;letter-spacing:.5px}
 html[data-theme="dark"] .btn.pdf-btn{color:#e8c766}
+.btn.video-btn{border:2px solid var(--teal);color:var(--teal2);font-weight:700;white-space:nowrap}
+html[data-theme="dark"] .btn.video-btn{color:#5fc9bc}
 .btn.danger{background:#fbe9e7;border-color:#e8b4ae;color:#8c2b21}
 html[data-theme="dark"] .btn.danger{background:#3a1d1a;border-color:#6e3530;color:#f0b8b1}
 .listen{margin-top:12px}
@@ -322,6 +324,16 @@ function refreshListen(l){
   if (el) el.outerHTML = listenHtml(l);
 }
 
+// الانتقال إلى درس مرتبط في قسم آخر وفتحه مباشرة
+// (من الدرس الصوتي إلى فيديوه المختصر، ومن الفيديو إلى الشرح الصوتي)
+function gotoLesson(l){
+  if (!l) return;
+  section = l.type; category = "الكل"; query = ""; $("#search").value = "";
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x.dataset.sec === section));
+  render();
+  openLesson(l);
+}
+
 function renderList(){
   let items = lessons.filter(l => l.type === section)
     .filter(l => category === "الكل" || l.category === category)
@@ -341,6 +353,8 @@ function renderList(){
       <div class="actions">
         <button class="btn primary" data-open="${l.id}">${l.type==='pdf' ? 'اقرأ الكتاب' : l.type==='video' ? 'شاهد الدرس' : (pos[l.id] > 5 && !done[l.id] ? 'أكمل الاستماع' : 'استمع للدرس')}</button>
         ${l.type==='audio' && l.pdf ? `<a class="btn pdf-btn" href="${esc(l.pdf)}" target="_blank" rel="noopener" title="افتح PDF الشرح" aria-label="افتح PDF الشرح">PDF الشرح</a>` : ''}
+        ${l.type==='audio' && l.summaryVideo && lessons.some(v => v.id === l.summaryVideo && v.type === 'video') ? `<button class="btn video-btn" data-video-link="${l.summaryVideo}" title="شاهد الفيديو المختصر لهذا الدرس">▶ فيديو مختصر</button>` : ''}
+        ${l.type==='video' && lessons.some(a => a.type === 'audio' && a.summaryVideo === l.id) ? `<button class="btn video-btn" data-audio-link="${l.id}" title="ارجع إلى الشرح الصوتي الكامل">الشرح الصوتي</button>` : ''}
         ${l.type==='pdf' ? `<a class="btn" href="${l.file}" download>تنزيل</a>` : ''}
         ${l.type==='audio' ? `<button class="btn ${done[l.id]?'on':''}" data-done="${l.id}">${done[l.id] ? '✓ أكملته' : 'علّم كمكتمل'}</button>` : ''}
         <button class="btn ${fav[l.id]?'on':''}" data-fav="${l.id}">${fav[l.id] ? '★ في المفضلة' : '☆ مفضلة'}</button>
@@ -349,6 +363,8 @@ function renderList(){
     </article>`).join("");
 
   document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openLesson(lessons.find(l => l.id === b.dataset.open)));
+  document.querySelectorAll("[data-video-link]").forEach(b => b.onclick = () => gotoLesson(lessons.find(l => l.id === b.dataset.videoLink)));
+  document.querySelectorAll("[data-audio-link]").forEach(b => b.onclick = () => gotoLesson(lessons.find(l => l.type === "audio" && l.summaryVideo === b.dataset.audioLink)));
   document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
     const l = lessons.find(x => x.id === b.dataset.done);
     done[l.id] = !done[l.id]; store.set("done", done);
