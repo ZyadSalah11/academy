@@ -59,6 +59,17 @@
     },
     {
       "category": "فقه",
+      "description": "",
+      "file": "media/fiqh-intro-3-animation.mp4",
+      "id": "fiqh-intro-3-animation",
+      "pinned": false,
+      "published": true,
+      "title": "مدخل الفقه (٣): فيديو أنيميشن — نبذة عن حياة المصنف",
+      "type": "video",
+      "duration": 1397
+    },
+    {
+      "category": "فقه",
       "description": "الكتاب المعتمد لشرح الفقه، للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.",
       "file": "books/manhaj-al-salikin.pdf",
       "id": "manhaj-al-salikin",
