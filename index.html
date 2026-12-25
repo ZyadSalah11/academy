@@ -16,7 +16,7 @@
 :root{
   --teal:#0b4f4a; --teal2:#0e6b63; --gold:#c9a227;
   --bg:#f7f5ef; --card:#ffffff; --text:#17302d; --muted:#5f726e; --border:#e3ded2;
-  --chip:#eef3f1;
+  --chip:#eef3f1; --fs:16px;
 }
 html[data-theme="dark"]{
   --bg:#0c1a18; --card:#122622; --text:#eaf2f0; --muted:#9db5b0; --border:#1f3a35;
@@ -31,46 +31,63 @@ header p{margin:2px auto;max-width:560px;line-height:1.8;color:#dff0ec;font-size
 .head-actions{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:8px}
 .icon-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px}
 #installBtn{display:none;background:var(--gold);border-color:var(--gold);color:#231a02;font-weight:700}
-main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px;font-size:var(--fs)}
 .progress{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 .progress .row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 .bar{height:10px;background:var(--chip);border-radius:99px;margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--teal2);border-radius:99px;transition:width .4s}
 nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-nav.tabs button{background:var(--card);border:2px solid var(--border);color:var(--text);border-radius:16px;padding:14px 6px;font-size:17px;font-weight:700;cursor:pointer}
-nav.tabs button .n{display:block;font-size:24px;color:var(--teal2)}
+nav.tabs button{background:var(--card);border:2px solid var(--border);color:var(--text);border-radius:16px;padding:14px 6px;font-size:1.06em;font-weight:700;cursor:pointer}
+nav.tabs button .n{display:block;font-size:1.5em;color:var(--teal2)}
 html[data-theme="dark"] nav.tabs button .n{color:#5fc9bc}
 nav.tabs button.active{border-color:var(--teal2);background:var(--chip)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
-.chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.tools input{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.95em}
+.chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9em}
 .chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
 .card.pinned{border:2px solid var(--gold)}
-.card h3{margin:0 0 6px;font-size:19px;line-height:1.6}
-.badge{display:inline-block;background:var(--gold);color:#231a02;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-inline-end:6px}
-.cat{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.card h3{margin:0 0 6px;font-size:1.19em;line-height:1.6}
+.badge{display:inline-block;background:var(--gold);color:#231a02;border-radius:999px;padding:2px 10px;font-size:.75em;font-weight:700;margin-inline-end:6px}
+.cat{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:.75em;color:var(--muted)}
 .desc{color:var(--muted);line-height:1.8;margin:6px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;text-decoration:none}
+.btn{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9em;text-decoration:none}
 .btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
 .btn.on{background:var(--gold);border-color:var(--gold);color:#231a02;font-weight:700}
+.btn.danger{background:#fbe9e7;border-color:#e8b4ae;color:#8c2b21}
+html[data-theme="dark"] .btn.danger{background:#3a1d1a;border-color:#6e3530;color:#f0b8b1}
+.listen{margin-top:12px}
+.listen .bar{height:8px;margin-top:0}
+.listen .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.82em;margin-top:6px}
 .player{margin-top:12px}
 .player audio,.player video{width:100%}
 .player iframe{width:100%;height:70vh;border:1px solid var(--border);border-radius:12px;background:#fff}
-.speeds{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.speeds{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;font-size:.82em;color:var(--muted)}
 .speeds button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer}
 .speeds button.active{background:var(--teal);color:#fff}
 .empty{text-align:center;color:var(--muted);padding:36px 10px;line-height:1.9}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:14px;line-height:1.9}
+footer .dua{color:var(--teal2);font-weight:700;font-size:16px}
+html[data-theme="dark"] footer .dua{color:#5fc9bc}
 dialog{border:none;border-radius:18px;padding:22px;max-width:92vw;width:420px;background:var(--card);color:var(--text);line-height:1.9}
 dialog::backdrop{background:rgba(0,0,0,.5)}
+/* الإعدادات */
+.settings h2{margin:4px 0 14px;font-size:1.5em}
+.set-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.set-card h3{margin:0 0 4px;font-size:1.1em}
+.set-card p{color:var(--muted);line-height:1.8;margin:4px 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.95em}
+.seg button.active{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.contact-links{display:flex;gap:8px;flex-wrap:wrap}
+.back-btn{margin-bottom:12px}
 </style>
 </head>
 <body>
 <header>
   <div class="head-actions">
-    <button class="icon-btn" id="themeBtn" title="المظهر">🌙</button>
+    <button class="icon-btn" id="settingsBtn" title="الإعدادات">⚙️ الإعدادات</button>
     <button class="icon-btn" id="installBtn">ثبّت التطبيق</button>
   </div>
   <img class="logo" src="icons/logo.png" alt="شعار أكاديمية أبو أنس">
@@ -79,11 +96,11 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <p>تعليم أونلاين للأطفال والكبار مع متابعة وتقارير</p>
 </header>
 
-<main>
+<main id="homeView">
   <section class="progress">
-    <div class="row"><span>تقدمك في الأكاديمية</span><span id="progText">٠٪</span></div>
+    <div class="row"><span>تقدمك في الصوتيات</span><span id="progText">٠٪</span></div>
     <div class="bar"><i id="progBar" style="width:0%"></i></div>
-    <div id="progSub" style="color:var(--muted);margin-top:8px;font-size:14px"></div>
+    <div id="progSub" style="color:var(--muted);margin-top:8px;font-size:.9em"></div>
   </section>
 
   <nav class="tabs" id="tabs">
@@ -100,7 +117,61 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <section id="list"></section>
 </main>
 
-<footer>أكاديمية أبو أنس — قرآن كريم · تجويد · لغة عربية · مواد شرعية</footer>
+<main id="settingsView" class="settings" hidden>
+  <button class="btn back-btn" id="backBtn">→ رجوع للدروس</button>
+  <h2>الإعدادات</h2>
+
+  <section class="set-card">
+    <h3>المظهر</h3>
+    <p>اختر المظهر اللي يريح عينك، وبيتحفظ على جهازك.</p>
+    <div class="seg" id="themeSeg">
+      <button data-theme-val="light">☀️ فاتح</button>
+      <button data-theme-val="dark">🌙 داكن</button>
+    </div>
+  </section>
+
+  <section class="set-card">
+    <h3>حجم الخط</h3>
+    <p>كبّر أو صغّر خط الدروس حسب راحتك في القراءة.</p>
+    <div class="seg" id="fontSeg">
+      <button data-font-val="14px">صغير</button>
+      <button data-font-val="16px">متوسط</button>
+      <button data-font-val="18px">كبير</button>
+      <button data-font-val="20px">كبير جدًا</button>
+    </div>
+  </section>
+
+  <section class="set-card">
+    <h3>سرعة التشغيل الافتراضية</h3>
+    <p>السرعة اللي يبدأ بيها كل درس صوتي، وتقدر تغيّرها من المشغّل نفسه.</p>
+    <div class="seg" id="speedSeg"></div>
+  </section>
+
+  <section class="set-card">
+    <h3>تقدم الاستماع</h3>
+    <p id="setProgText">تقدمك محسوب من الدروس الصوتية فقط.</p>
+    <button class="btn danger" id="resetProgressBtn">مسح تقدم الاستماع والمفضلة</button>
+  </section>
+
+  <section class="set-card">
+    <h3>عن الأكاديمية</h3>
+    <p id="aboutText">أكاديمية أبو أنس للقرآن الكريم والتحفيظ والتجويد واللغة العربية والمواد الشرعية. تعليم أونلاين للأطفال والكبار مع متابعة وتقارير.</p>
+    <div class="contact-links" id="contactLinks"></div>
+  </section>
+
+  <section class="set-card">
+    <h3>تثبيت التطبيق</h3>
+    <p><b>أندرويد (كروم):</b> اضغط النقط الثلاث ⋮ أعلى المتصفح ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+    <p><b>آيفون (سفاري):</b> اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p>
+    <p>سيظهر التطبيق على شاشتك باسم «أكاديمية أبو أنس» وبشعار الأكاديمية، وأي درس جديد يظهر فيه على طول.</p>
+    <button class="btn primary" id="installBtn2">ثبّت التطبيق</button>
+  </section>
+</main>
+
+<footer>
+  <div>أكاديمية أبو أنس — قرآن كريم · تجويد · لغة عربية · مواد شرعية</div>
+  <div class="dua">أرجو الدعاء وجزاكم الله خيرًا</div>
+</footer>
 
 <dialog id="installDlg">
   <h3 style="margin-top:0">تثبيت التطبيق</h3>
@@ -116,16 +187,61 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("abuAnas:" + k)) ?? d; } catch { return d; } },
   set(k, v) { localStorage.setItem("abuAnas:" + k, JSON.stringify(v)); }
 };
-let lessons = [], section = "audio", category = "الكل", query = "";
-let done = store.get("done", {}), fav = store.get("fav", {}), pos = store.get("pos", {});
+const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+let lessons = [], academy = {}, section = "audio", category = "الكل", query = "";
+let done = store.get("done", {}), fav = store.get("fav", {}), pos = store.get("pos", {}), dur = store.get("dur", {});
+let defaultSpeed = store.get("speed", 1);
 
-// المظهر
-function applyTheme(t){ document.documentElement.dataset.theme = t; $("#themeBtn").textContent = t === "dark" ? "☀️" : "🌙"; store.set("theme", t); }
+// المظهر وحجم الخط
+function applyTheme(t){
+  document.documentElement.dataset.theme = t; store.set("theme", t);
+  document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("active", b.dataset.themeVal === t));
+}
+function applyFont(f){
+  document.documentElement.style.setProperty("--fs", f); store.set("font", f);
+  document.querySelectorAll("#fontSeg button").forEach(b => b.classList.toggle("active", b.dataset.fontVal === f));
+}
 applyTheme(store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-$("#themeBtn").onclick = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+applyFont(store.get("font", "16px"));
+document.querySelectorAll("#themeSeg button").forEach(b => b.onclick = () => applyTheme(b.dataset.themeVal));
+document.querySelectorAll("#fontSeg button").forEach(b => b.onclick = () => applyFont(b.dataset.fontVal));
+
+// سرعة التشغيل الافتراضية
+function renderSpeedSeg(){
+  $("#speedSeg").innerHTML = SPEEDS.map(s =>
+    `<button data-speed-val="${s}" class="${s===defaultSpeed?'active':''}">${s}×</button>`).join("");
+  document.querySelectorAll("#speedSeg button").forEach(b => b.onclick = () => setDefaultSpeed(parseFloat(b.dataset.speedVal)));
+}
+function setDefaultSpeed(s){ defaultSpeed = s; store.set("speed", s); renderSpeedSeg(); }
+renderSpeedSeg();
+
+// التنقل بين الدروس والإعدادات
+function showSettings(open){
+  $("#settingsView").hidden = !open;
+  $("#homeView").hidden = open;
+  if (open) renderProgress();
+  scrollTo({top: 0, behavior: "smooth"});
+}
+$("#settingsBtn").onclick = () => showSettings(true);
+$("#backBtn").onclick = () => showSettings(false);
+
+$("#resetProgressBtn").onclick = () => {
+  if (!confirm("متأكد؟ هيتمسح تقدم الاستماع والمفضلة من جهازك.")) return;
+  done = {}; fav = {}; pos = {}; dur = {};
+  for (const k of ["done","fav","pos","dur"]) store.set(k, {});
+  renderList(); renderProgress();
+};
 
 fetch("lessons.json").then(r => r.json()).then(data => {
   lessons = (data.lessons || []).filter(l => l.published !== false && l.file);
+  academy = data.academy || {};
+  if (academy.about) $("#aboutText").textContent = academy.about;
+  const contact = academy.contact || {};
+  const labels = {whatsapp:"واتساب", telegram:"تيليجرام", youtube:"يوتيوب", facebook:"فيسبوك", instagram:"إنستجرام", email:"البريد"};
+  $("#contactLinks").innerHTML = Object.entries(contact)
+    .filter(([,v]) => v)
+    .map(([k,v]) => `<a class="btn" href="${k==='email' ? 'mailto:'+esc(v) : esc(v)}" target="_blank" rel="noopener">${labels[k] || esc(k)}</a>`)
+    .join("");
   render();
 }).catch(() => { $("#list").innerHTML = '<div class="empty">تعذّر تحميل الدروس. حدّث الصفحة.</div>'; });
 
@@ -146,15 +262,48 @@ function render(){
   renderList(); renderProgress();
 }
 
+// التقدم للصوتيات فقط: الكتب والفيديو لا يدخلون في الحساب
+function audioLessons(){ return lessons.filter(l => l.type === "audio"); }
+function lessonDuration(l){ return dur[l.id] || l.duration || 0; }
+function lessonPct(l){
+  if (done[l.id]) return 100;
+  const d = lessonDuration(l), p = pos[l.id] || 0;
+  return d ? Math.min(100, Math.round(p / d * 100)) : 0;
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+  const mm = h ? String(m).padStart(2,"0") : String(m);
+  return (h ? h + ":" : "") + mm + ":" + String(s).padStart(2,"0");
+}
 function renderProgress(){
-  const total = lessons.length, finished = lessons.filter(l => done[l.id]).length;
-  const pct = total ? Math.round(finished / total * 100) : 0;
+  const audios = audioLessons();
+  const total = audios.length, finished = audios.filter(l => done[l.id]).length;
+  // النسبة العامة: متوسط تقدم كل درس صوتي (المكتمل ١٠٠٪ والجزئي بنسبته)
+  const pct = total ? Math.round(audios.reduce((sum,l) => sum + lessonPct(l), 0) / total) : 0;
   $("#progText").textContent = pct.toLocaleString("ar-EG") + "٪";
   $("#progBar").style.width = pct + "%";
-  $("#progSub").textContent = total ? `أكملت ${finished.toLocaleString("ar-EG")} من ${total.toLocaleString("ar-EG")} درسًا` : "";
+  const sub = total ? `أكملت ${finished.toLocaleString("ar-EG")} من ${total.toLocaleString("ar-EG")} درسًا صوتيًا` : "";
+  $("#progSub").textContent = sub;
+  $("#setProgText").textContent = total
+    ? `${sub}، وتقدمك العام في الصوتيات ${pct.toLocaleString("ar-EG")}٪. التقدم محسوب من الدروس الصوتية فقط ومحفوظ على جهازك.`
+    : "تقدمك محسوب من الدروس الصوتية فقط ومحفوظ على جهازك.";
 }
 
 function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function listenHtml(l){
+  const d = lessonDuration(l), p = done[l.id] ? d : (pos[l.id] || 0), pct = lessonPct(l);
+  if (!d && !p) return `<div class="listen" id="listen-${l.id}"></div>`;
+  return `<div class="listen" id="listen-${l.id}">
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="meta"><span>${done[l.id] ? "✓ أكملت هذا الدرس" : p > 5 ? "وصلت إلى " + fmtTime(p) + " من " + fmtTime(d) : "مدة الدرس " + fmtTime(d)}</span><span>${pct.toLocaleString("ar-EG")}٪</span></div>
+  </div>`;
+}
+function refreshListen(l){
+  const el = document.getElementById("listen-" + l.id);
+  if (el) el.outerHTML = listenHtml(l);
+}
 
 function renderList(){
   let items = lessons.filter(l => l.type === section)
@@ -171,17 +320,23 @@ function renderList(){
       ${l.category ? `<span class="cat">${esc(l.category)}</span>` : ''}
       <h3>${esc(l.title)}</h3>
       ${l.description ? `<p class="desc">${esc(l.description)}</p>` : ''}
+      ${l.type==='audio' ? listenHtml(l) : ''}
       <div class="actions">
-        <button class="btn primary" data-open="${l.id}">${l.type==='pdf' ? 'اقرأ الكتاب' : l.type==='video' ? 'شاهد الدرس' : 'استمع للدرس'}</button>
+        <button class="btn primary" data-open="${l.id}">${l.type==='pdf' ? 'اقرأ الكتاب' : l.type==='video' ? 'شاهد الدرس' : (pos[l.id] > 5 && !done[l.id] ? 'أكمل الاستماع' : 'استمع للدرس')}</button>
         ${l.type==='pdf' ? `<a class="btn" href="${l.file}" download>تنزيل</a>` : ''}
-        <button class="btn ${done[l.id]?'on':''}" data-done="${l.id}">${done[l.id] ? '✓ أكملته' : 'علّم كمكتمل'}</button>
+        ${l.type==='audio' ? `<button class="btn ${done[l.id]?'on':''}" data-done="${l.id}">${done[l.id] ? '✓ أكملته' : 'علّم كمكتمل'}</button>` : ''}
         <button class="btn ${fav[l.id]?'on':''}" data-fav="${l.id}">${fav[l.id] ? '★ في المفضلة' : '☆ مفضلة'}</button>
       </div>
       <div class="player" id="player-${l.id}" hidden></div>
     </article>`).join("");
 
   document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openLesson(lessons.find(l => l.id === b.dataset.open)));
-  document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => { done[b.dataset.done] = !done[b.dataset.done]; store.set("done", done); renderList(); renderProgress(); });
+  document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
+    const l = lessons.find(x => x.id === b.dataset.done);
+    done[l.id] = !done[l.id]; store.set("done", done);
+    if (!done[l.id] && lessonDuration(l) && (pos[l.id]||0) >= lessonDuration(l) - 5){ pos[l.id] = 0; store.set("pos", pos); }
+    renderList(); renderProgress();
+  });
   document.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => { fav[b.dataset.fav] = !fav[b.dataset.fav]; store.set("fav", fav); renderList(); });
 }
 
@@ -192,13 +347,34 @@ function openLesson(l){
   box.hidden = false;
   if (l.type === "audio"){
     box.innerHTML = `<audio controls preload="metadata" src="${l.file}"></audio>
-      <div class="speeds">السرعة: ${[0.75,1,1.25,1.5,2].map(s=>`<button data-speed="${s}" class="${s===1?'active':''}">${s}×</button>`).join("")}</div>`;
+      <div class="speeds">السرعة: ${SPEEDS.map(s=>`<button data-speed="${s}" class="${s===defaultSpeed?'active':''}">${s}×</button>`).join("")}</div>`;
     const a = box.querySelector("audio");
-    a.addEventListener("loadedmetadata", () => { if (pos[l.id] > 5 && pos[l.id] < a.duration - 5) a.currentTime = pos[l.id]; });
-    a.addEventListener("timeupdate", () => { pos[l.id] = a.currentTime; store.set("pos", pos); });
-    a.addEventListener("ended", () => { done[l.id] = true; store.set("done", done); renderProgress(); });
+    a.playbackRate = defaultSpeed;
+    a.addEventListener("loadedmetadata", () => {
+      dur[l.id] = a.duration; store.set("dur", dur);
+      if (pos[l.id] > 5 && pos[l.id] < a.duration - 5) a.currentTime = pos[l.id];
+      refreshListen(l);
+    });
+    let lastSave = 0;
+    a.addEventListener("timeupdate", () => {
+      pos[l.id] = a.currentTime;
+      if (a.duration && a.currentTime / a.duration >= 0.95 && !done[l.id]){
+        done[l.id] = true; store.set("done", done);
+        const btn = document.querySelector(`[data-done="${l.id}"]`);
+        if (btn){ btn.classList.add("on"); btn.textContent = "✓ أكملته"; }
+      }
+      refreshListen(l); renderProgress();
+      if (Date.now() - lastSave > 3000){ lastSave = Date.now(); store.set("pos", pos); }
+    });
+    a.addEventListener("pause", () => store.set("pos", pos));
+    a.addEventListener("ended", () => {
+      done[l.id] = true; pos[l.id] = a.duration || pos[l.id];
+      store.set("done", done); store.set("pos", pos);
+      refreshListen(l); renderProgress();
+    });
     box.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
       a.playbackRate = parseFloat(b.dataset.speed);
+      setDefaultSpeed(a.playbackRate);
       box.querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("active", x === b));
     });
     a.play().catch(()=>{});
@@ -218,10 +394,12 @@ let deferredPrompt = null;
 const installBtn = $("#installBtn");
 if (!matchMedia("(display-mode: standalone)").matches) installBtn.style.display = "block";
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; installBtn.style.display = "block"; });
-installBtn.onclick = async () => {
+async function doInstall(){
   if (deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
   else $("#installDlg").showModal();
-};
+}
+installBtn.onclick = doInstall;
+$("#installBtn2").onclick = doInstall;
 addEventListener("appinstalled", () => installBtn.style.display = "none");
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});

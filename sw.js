@@ -1,6 +1,6 @@
 // Service worker بسيط لأكاديمية أبو أنس: يخزّن هيكل الموقع ليعمل كتطبيق،
 // والدروس الصوتية والكتب تُجلب من الشبكة دائمًا حتى لا تمتلئ ذاكرة الهاتف.
-const CACHE = "abu-anas-v1";
+const CACHE = "abu-anas-v2";
 const CORE = [
   "./",
   "./index.html",
