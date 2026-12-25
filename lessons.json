@@ -48,6 +48,17 @@
     },
     {
       "category": "فقه",
+      "description": "",
+      "file": "media/fiqh-intro-2-summary.mp4",
+      "id": "fiqh-intro-2-summary",
+      "pinned": false,
+      "published": true,
+      "title": "مدخل الفقه: مختصر شرح الدرس الثاني",
+      "type": "video",
+      "duration": 652
+    },
+    {
+      "category": "فقه",
       "description": "الكتاب المعتمد لشرح الفقه، للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.",
       "file": "books/manhaj-al-salikin.pdf",
       "id": "manhaj-al-salikin",
