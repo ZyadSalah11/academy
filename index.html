@@ -65,7 +65,6 @@ nav.tabs button.active{border-color:var(--teal2);background:var(--chip)}
 .btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
 .btn.on{background:var(--gold);border-color:var(--gold);color:#231a02;font-weight:700}
 .btn.pdf-btn{border:2px solid var(--gold);color:var(--text);font-weight:700;white-space:nowrap;letter-spacing:.5px}
-.btn.book-btn{white-space:nowrap;font-weight:700}
 html[data-theme="dark"] .btn.pdf-btn{color:#e8c766}
 .btn.danger{background:#fbe9e7;border-color:#e8b4ae;color:#8c2b21}
 html[data-theme="dark"] .btn.danger{background:#3a1d1a;border-color:#6e3530;color:#f0b8b1}
@@ -341,7 +340,6 @@ function renderList(){
       ${l.type==='audio' ? listenHtml(l) : ''}
       <div class="actions">
         <button class="btn primary" data-open="${l.id}">${l.type==='pdf' ? 'اقرأ الكتاب' : l.type==='video' ? 'شاهد الدرس' : (pos[l.id] > 5 && !done[l.id] ? 'أكمل الاستماع' : 'استمع للدرس')}</button>
-        ${l.type==='audio' ? `<a class="btn book-btn" href="books/manhaj-al-salikin.pdf" target="_blank" rel="noopener" title="افتح كتاب منهج السالكين" aria-label="افتح كتاب منهج السالكين">الكتاب</a>` : ''}
         ${l.type==='audio' && l.pdf ? `<a class="btn pdf-btn" href="${esc(l.pdf)}" target="_blank" rel="noopener" title="افتح PDF الشرح" aria-label="افتح PDF الشرح">PDF الشرح</a>` : ''}
         ${l.type==='pdf' ? `<a class="btn" href="${l.file}" download>تنزيل</a>` : ''}
         ${l.type==='audio' ? `<button class="btn ${done[l.id]?'on':''}" data-done="${l.id}">${done[l.id] ? '✓ أكملته' : 'علّم كمكتمل'}</button>` : ''}
