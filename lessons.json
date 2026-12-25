@@ -107,6 +107,17 @@
     },
     {
       "category": "فقه",
+      "description": "",
+      "file": "media/fiqh-intro-4-continuation-video.mp4",
+      "id": "fiqh-intro-4-continuation-video",
+      "pinned": false,
+      "published": true,
+      "title": "مدخل الفقه (٤): فيديو تكملة اختلاف العلماء",
+      "type": "video",
+      "duration": 1573
+    },
+    {
+      "category": "فقه",
       "description": "الكتاب المعتمد لشرح الفقه، للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.",
       "file": "books/manhaj-al-salikin.pdf",
       "id": "manhaj-al-salikin",
