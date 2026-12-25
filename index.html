@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أكاديمية أبو أنس</title>
 <meta name="description" content="أكاديمية أبو أنس للقرآن الكريم والتحفيظ والتجويد واللغة العربية والمواد الشرعية. تعليم أونلاين للأطفال والكبار مع متابعة وتقارير.">
-<meta name="theme-color" content="#0b4f4a">
+<meta name="theme-color" content="#07332d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -14,129 +14,296 @@
 <meta name="apple-mobile-web-app-title" content="أبو أنس">
 <style>
 :root{
-  --teal:#0b4f4a; --teal2:#0e6b63; --gold:#c9a227;
-  --bg:#f7f5ef; --card:#ffffff; --text:#17302d; --muted:#5f726e; --border:#e3ded2;
-  --chip:#eef3f1; --fs:16px;
+  --teal:#0b4f4a; --teal2:#0e6b63; --deep:#07332d; --gold:#c9a227; --gold2:#e8c766;
+  --bg:#f7f3e8; --card:#fffdf7; --card2:#eef3f1; --text:#17302d; --muted:#5f726e; --border:#ddd5bf;
+  --chip:#eef3f1; --cream:#f3e5c3; --fs:16px; --shadow:0 10px 28px rgba(7,51,45,.10);
 }
 html[data-theme="dark"]{
-  --bg:#0c1a18; --card:#122622; --text:#eaf2f0; --muted:#9db5b0; --border:#1f3a35;
-  --chip:#17322d;
+  --bg:#06231f; --card:#0a352e; --card2:#0d4038; --text:#f2ead2; --muted:#b8c9c2; --border:#1d5a4f;
+  --chip:#0d4038; --cream:#f3e5c3; --shadow:0 12px 30px rgba(0,0,0,.28);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(160deg,var(--teal),var(--teal2));color:#fff;padding:22px 16px 18px;text-align:center;position:relative}
-header img.logo{width:92px;height:92px;border-radius:22px;background:#fff;padding:6px;object-fit:contain}
-header h1{margin:10px 0 4px;font-size:30px}
-header p{margin:2px auto;max-width:560px;line-height:1.8;color:#dff0ec;font-size:15px}
-.head-actions{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:8px}
-.icon-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px;white-space:nowrap}
-/* شريط تثبيت التطبيق: ظاهر بالنص الكامل على التليفون والكمبيوتر،
-   ويختفي فقط عندما يعمل الموقع مثبتًا كتطبيق مستقل */
-.install-bar{display:none;padding:14px 0 2px;text-align:center}
-.install-bar.show{display:block}
-#installBtn{display:inline-block;background:var(--gold);border:2px solid var(--gold);color:#231a02;font-weight:700;font-size:17px;line-height:1.4;border-radius:999px;padding:11px 34px;cursor:pointer;white-space:nowrap;max-width:100%}
-@media (max-width:480px){
-  header{padding-top:58px}
-  header h1{font-size:27px}
-  #installBtn{width:100%;max-width:340px;padding:12px 16px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+header{
+  position:relative;overflow:hidden;text-align:center;color:#fff;
+  background:
+    radial-gradient(circle at 88% 8%,rgba(232,199,102,.20),transparent 24rem),
+    radial-gradient(circle at 8% 18%,rgba(255,255,255,.10),transparent 20rem),
+    linear-gradient(165deg,#052a25 0%,var(--deep) 48%,#0b4f4a 100%);
+  padding:28px 16px 24px;
 }
-main{max-width:860px;margin:0 auto;padding:16px 14px 60px;font-size:var(--fs)}
-.progress{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px}
-.progress .row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+header::before,header::after{
+  content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(232,199,102,.20);border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,transparent 0 22px,rgba(232,199,102,.07) 23px 24px,transparent 25px 46px);
+  pointer-events:none;
+}
+header::before{top:-150px;inset-inline-start:-110px}
+header::after{top:-90px;inset-inline-end:-150px}
+.mosque{position:absolute;bottom:-4px;inset-inline-start:0;width:min(46vw,340px);opacity:.20;color:#021713;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
+header img.logo{width:112px;height:112px;border-radius:26px;background:#fff;padding:6px;object-fit:contain;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+header h1{margin:12px 0 6px;font-size:clamp(32px,8vw,46px);line-height:1.25;color:#fff}
+.subjects{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold2);font-weight:700;font-size:clamp(16px,4.4vw,21px)}
+.subjects::before,.subjects::after{content:"";height:1px;width:min(18vw,120px);background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.hero-about{margin:10px auto 0;max-width:620px;line-height:1.85;color:#dff0ec;font-size:15px}
+.install-bar{display:none;padding:16px 0 2px;text-align:center}
+.install-bar.show{display:block}
+#installBtn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));border:2px solid var(--gold2);color:#231a02;font-weight:800;font-size:17px;line-height:1.4;border-radius:999px;padding:11px 38px;cursor:pointer;white-space:nowrap;max-width:100%;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+main{max-width:880px;margin:0 auto;padding:18px 14px 28px;font-size:var(--fs)}
+.view[hidden]{display:none!important}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:center;gap:10px;margin:24px 2px 12px}
+.section-head .head-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#231a02;flex:0 0 auto}
+.section-head .head-icon svg{width:21px;height:21px}
+.section-head h2{margin:0;font-size:1.45em;line-height:1.4}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:.9em;line-height:1.7}
+.benefit{position:relative;background:linear-gradient(135deg,#f8edcf,var(--cream));color:#17302d;border:2px solid #d9bd72;border-radius:22px;padding:24px 18px 18px;margin:8px 0 16px;box-shadow:var(--shadow);overflow:hidden}
+.benefit::after{content:"";position:absolute;inset-inline-end:-54px;top:-54px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(146,110,24,.25);background:repeating-radial-gradient(circle,transparent 0 18px,rgba(146,110,24,.10) 19px 20px,transparent 21px 38px)}
+.benefit-tag{position:absolute;top:0;inset-inline-start:22px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;font-weight:800;border-radius:0 0 14px 14px;padding:5px 18px;z-index:1}
+.benefit-main{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin-top:12px}
+.benefit-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.45);color:#8a6d14;flex:0 0 auto}
+.benefit-icon svg{width:34px;height:34px}
+.benefit blockquote{margin:0;font-size:clamp(21px,5.6vw,30px);font-weight:800;line-height:1.7}
+.benefit-source{margin-top:4px;color:#66551f;font-size:.95em}
+.benefit-actions{position:relative;z-index:1;display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.round-action{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(120,92,20,.35);background:rgba(255,255,255,.48);color:#17302d;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
+.round-action svg{width:19px;height:19px}
+.round-action.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.continue-card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.continue-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.play-badge{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);flex:0 0 auto}
+html[data-theme="light"] .play-badge{color:#8a6d14;border-color:#8a6d14}
+.play-badge svg{width:20px;height:20px;margin-inline-start:2px}
+.continue-top h2{margin:0;font-size:1.4em}
+.continue-layout{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.continue-title{font-size:1.12em;font-weight:700;line-height:1.75;margin-bottom:8px}
+.continue-meta{color:var(--muted);font-size:.9em;line-height:1.8;margin-top:7px}
+.gold-btn{background:linear-gradient(180deg,var(--gold2),var(--gold));border:0;color:#231a02;font-weight:800;border-radius:999px;padding:13px 34px;cursor:pointer;min-width:118px;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.progress-line{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9em;margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
 .bar{height:10px;background:var(--chip);border-radius:99px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal2);border-radius:99px;transition:width .4s}
-nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-nav.tabs button{background:var(--card);border:2px solid var(--border);color:var(--text);border-radius:16px;padding:14px 6px;font-size:1.06em;font-weight:700;cursor:pointer}
-nav.tabs button .n{display:block;font-size:1.5em;color:var(--teal2)}
-html[data-theme="dark"] nav.tabs button .n{color:#5fc9bc}
-nav.tabs button.active{border-color:var(--teal2);background:var(--chip)}
+html[data-theme="dark"] .bar{background:#06231f}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s}
+.section-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.section-card{background:linear-gradient(160deg,var(--card),var(--card2));border:1.5px solid var(--border);color:var(--text);border-radius:22px;padding:20px 8px 16px;cursor:pointer;text-align:center;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.section-card:hover{transform:translateY(-2px)}
+.section-card.active{border-color:var(--gold);outline:2px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.section-card .sec-icon{height:52px;display:grid;place-items:center;color:var(--gold)}
+html[data-theme="light"] .section-card .sec-icon{color:#8a6d14}
+.section-card .sec-icon svg{width:46px;height:46px}
+.section-card strong{display:block;font-size:1.28em;margin-top:4px}
+.section-card span{display:block;color:var(--muted);margin-top:5px;font-size:.95em}
+.search-box{position:relative;margin:6px 0 12px}
+.search-box svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:23px;height:23px;color:var(--muted);pointer-events:none}
+.search-box input{width:100%;padding:15px 50px 15px 16px;border-radius:18px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:1em;box-shadow:var(--shadow);outline:none}
+.search-box input:focus{border-color:var(--gold)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.95em}
 .chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9em}
 .chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.recent-list{display:grid;gap:12px}
+.recent-card{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:start;background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:20px;padding:14px;color:var(--text);cursor:pointer;box-shadow:var(--shadow)}
+.recent-thumb{width:82px;height:82px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,rgba(232,199,102,.35),transparent 55%),linear-gradient(150deg,var(--teal),var(--deep));color:var(--gold2);position:relative;overflow:hidden}
+.recent-thumb svg{width:40px;height:40px}
+.new-badge{position:absolute;top:7px;inset-inline-start:7px;background:var(--teal2);color:#fff;border-radius:999px;padding:2px 9px;font-size:.72em;font-weight:800}
+.recent-card h3{margin:5px 0 5px;font-size:1.12em;line-height:1.65}
+.recent-meta{color:var(--muted);font-size:.88em;line-height:1.7}
+.recent-arrow{font-size:28px;color:var(--muted)}
+.type-badge,.cat{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75em;font-weight:700}
+.type-badge{background:var(--teal);color:#fff;margin-inline-end:6px}
+.cat{background:var(--chip);color:var(--muted)}
+.quiz-options{display:grid;gap:10px;margin-top:14px}
+.quiz-option{width:100%;text-align:start;background:var(--card2);border:1.5px solid var(--border);color:var(--text);border-radius:16px;padding:13px 16px;cursor:pointer;line-height:1.7}
+.quiz-option:hover:not(:disabled){border-color:var(--gold)}
+.quiz-option.correct{background:#dcefe4;border-color:#2e7d5b;color:#123d2c;font-weight:800}
+.quiz-option.wrong{background:#fbe9e7;border-color:#c65a4e;color:#6d2119;font-weight:800}
+html[data-theme="dark"] .quiz-option.correct{background:#123d2c;color:#dff5e8}
+html[data-theme="dark"] .quiz-option.wrong{background:#47211d;color:#ffe1dc}
+.quiz-feedback{margin-top:14px;border-radius:16px;padding:13px 16px;line-height:1.85;background:var(--chip);color:var(--text)}
+.quiz-feedback[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow)}
 .card.pinned{border:2px solid var(--gold)}
-.card h3{margin:0 0 6px;font-size:1.19em;line-height:1.6}
-.badge{display:inline-block;background:var(--gold);color:#231a02;border-radius:999px;padding:2px 10px;font-size:.75em;font-weight:700;margin-inline-end:6px}
-.cat{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:.75em;color:var(--muted)}
-.desc{color:var(--muted);line-height:1.8;margin:6px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9em;text-decoration:none}
-.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
-.btn.on{background:var(--gold);border-color:var(--gold);color:#231a02;font-weight:700}
-.btn.pdf-btn{border:2px solid var(--gold);color:var(--text);font-weight:700;white-space:nowrap;letter-spacing:.5px}
+.card h3{margin:7px 0 6px;font-size:1.19em;line-height:1.65}
+.badge{display:inline-block;background:var(--gold);color:#231a02;border-radius:999px;padding:2px 10px;font-size:.75em;font-weight:800;margin-inline-end:6px}
+.desc{color:var(--muted);line-height:1.85;margin:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9em;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:800}
+.btn.on{background:var(--gold);border-color:var(--gold);color:#231a02;font-weight:800}
+.btn.pdf-btn{border:2px solid var(--gold);color:var(--text);font-weight:800;white-space:nowrap;letter-spacing:.5px}
 html[data-theme="dark"] .btn.pdf-btn{color:#e8c766}
-.btn.video-btn{border:2px solid var(--teal);color:var(--teal2);font-weight:700;white-space:nowrap}
+.btn.video-btn{border:2px solid var(--teal);color:var(--teal2);font-weight:800;white-space:nowrap}
 html[data-theme="dark"] .btn.video-btn{color:#5fc9bc}
 .btn.danger{background:#fbe9e7;border-color:#e8b4ae;color:#8c2b21}
 html[data-theme="dark"] .btn.danger{background:#3a1d1a;border-color:#6e3530;color:#f0b8b1}
 .listen{margin-top:12px}
 .listen .bar{height:8px;margin-top:0}
-.listen .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.82em;margin-top:6px}
+.listen .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.82em;margin-top:6px;line-height:1.7}
 .player{margin-top:12px}
 .player audio,.player video{width:100%}
+.player video{border-radius:14px;background:#000;max-height:72vh}
 .player iframe{width:100%;height:70vh;border:1px solid var(--border);border-radius:12px;background:#fff}
 .speeds{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;font-size:.82em;color:var(--muted)}
 .speeds button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer}
 .speeds button.active{background:var(--teal);color:#fff}
-.empty{text-align:center;color:var(--muted);padding:36px 10px;line-height:1.9}
-footer{text-align:center;color:var(--muted);padding:20px;font-size:14px;line-height:1.9}
-footer .dua{color:var(--teal2);font-weight:700;font-size:16px}
+.empty{text-align:center;color:var(--muted);padding:36px 12px;line-height:1.95;background:var(--card);border:1px dashed var(--border);border-radius:20px}
+.note-form{display:grid;gap:10px}
+.note-form textarea{width:100%;min-height:118px;resize:vertical;border:1.5px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);padding:14px;line-height:1.85;outline:none}
+.note-form textarea:focus{border-color:var(--gold)}
+.note-item{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:11px;box-shadow:var(--shadow)}
+.note-item p{margin:0;white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}
+.note-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.82em;margin-top:11px}
+footer{text-align:center;color:var(--muted);padding:22px 16px 118px;font-size:14px;line-height:1.9}
+footer .dua{color:var(--teal2);font-weight:800;font-size:16px}
 html[data-theme="dark"] footer .dua{color:#5fc9bc}
 footer .designer{text-align:right;font-size:11px;opacity:.75;margin-top:10px;line-height:1.6}
 footer .designer a{color:inherit;text-decoration:none}
 footer .designer a:hover{text-decoration:underline}
+.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--deep) 96%,transparent);backdrop-filter:blur(14px);border-top:1px solid rgba(232,199,102,.28);padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.20)}
+.bottom-nav-inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.bottom-nav button{position:relative;background:transparent;border:0;color:#d8e6e1;border-radius:14px;padding:7px 2px 6px;cursor:pointer;font-size:.86em;line-height:1.35}
+.bottom-nav button svg{width:25px;height:25px;display:block;margin:0 auto 2px}
+.bottom-nav button.active{color:var(--gold2);font-weight:800}
+.bottom-nav button.active::after{content:"";position:absolute;left:22%;right:22%;bottom:-7px;height:3px;border-radius:99px;background:var(--gold2)}
 dialog{border:none;border-radius:18px;padding:22px;max-width:92vw;width:420px;background:var(--card);color:var(--text);line-height:1.9}
 dialog::backdrop{background:rgba(0,0,0,.5)}
-/* الإعدادات */
-.settings h2{margin:4px 0 14px;font-size:1.5em}
-.set-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.settings h2,.page-title{margin:4px 0 14px;font-size:1.55em}
+.set-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow)}
 .set-card h3{margin:0 0 4px;font-size:1.1em}
-.set-card p{color:var(--muted);line-height:1.8;margin:4px 0 10px}
+.set-card p{color:var(--muted);line-height:1.85;margin:4px 0 10px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.95em}
-.seg button.active{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.seg button.active{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:800}
 .contact-links{display:flex;gap:8px;flex-wrap:wrap}
 .back-btn{margin-bottom:12px}
+.toast{position:fixed;z-index:80;left:50%;bottom:104px;transform:translate(-50%,16px);background:#10201d;color:#fff;border:1px solid rgba(232,199,102,.55);border-radius:999px;padding:10px 18px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.28);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){
+  header{padding:24px 14px 22px}
+  header img.logo{width:104px;height:104px}
+  main{padding-inline:12px}
+  .benefit{padding-inline:15px}
+  .benefit-main{align-items:flex-start}
+  .benefit-icon{width:50px;height:50px}
+  .continue-layout{grid-template-columns:1fr}
+  .gold-btn{width:100%}
+  .section-cards{gap:9px}
+  .section-card{padding:16px 4px 13px;border-radius:19px}
+  .section-card .sec-icon{height:44px}
+  .section-card .sec-icon svg{width:39px;height:39px}
+  .section-card strong{font-size:1.12em}
+  .recent-card{grid-template-columns:auto 1fr;gap:12px}
+  .recent-thumb{width:72px;height:72px}
+  .recent-arrow{display:none}
+  #installBtn{width:100%;max-width:340px;padding-inline:16px}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="head-actions">
-    <button class="icon-btn" id="settingsBtn" title="الإعدادات">⚙️ الإعدادات</button>
-  </div>
-  <img class="logo" src="icons/logo.png" alt="شعار أكاديمية أبو أنس">
-  <h1>أكاديمية أبو أنس</h1>
-  <p>للقرآن الكريم والتحفيظ والتجويد واللغة العربية والمواد الشرعية</p>
-  <p>تعليم أونلاين للأطفال والكبار مع متابعة وتقارير</p>
-  <div class="install-bar" id="installBar">
-    <button id="installBtn" type="button">ثبّت التطبيق</button>
+  <svg class="mosque" viewBox="0 0 360 190" aria-hidden="true" fill="currentColor">
+    <path d="M18 190V118h28V92h18V58l10-28 10 28v34h18v26h34V96c0-24 16-34 28-52 12 18 28 28 28 52v22h34V92h18V58l10-28 10 28v34h18v26h28v72z"/>
+    <path d="M74 30h4v28h-4zM252 30h4v28h-4zM162 18h4v28h-4z"/>
+  </svg>
+  <div class="hero-inner">
+    <img class="logo" src="icons/logo.png" alt="شعار أكاديمية أبو أنس">
+    <h1>أكاديمية أبو أنس</h1>
+    <div class="subjects"><span>قرآن كريم</span><span>•</span><span>تجويد</span><span>•</span><span>مواد شرعية</span></div>
+    <p class="hero-about">تعليم أونلاين للأطفال والكبار مع متابعة وتقارير، ودروس مرتبة حسب تسلسل الشرح.</p>
+    <div class="install-bar" id="installBar">
+      <button id="installBtn" type="button">ثبّت التطبيق</button>
+    </div>
   </div>
 </header>
 
-<main id="homeView">
-  <section class="progress">
-    <div class="row"><span>تقدمك في الصوتيات</span><span id="progText">٠٪</span></div>
-    <div class="bar"><i id="progBar" style="width:0%"></i></div>
-    <div id="progSub" style="color:var(--muted);margin-top:8px;font-size:.9em"></div>
+<main id="homeView" class="view">
+  <section class="benefit" aria-labelledby="benefitTitle">
+    <div class="benefit-tag" id="benefitTitle">فائدة اليوم</div>
+    <div class="benefit-main">
+      <div class="benefit-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.5h6c0-1.1.3-1.9 1-2.5A6 6 0 0 0 12 3Z"/><path d="M12 1v1M4.2 4.2l.7.7M19.8 4.2l-.7.7M2 12h1M21 12h1"/></svg>
+      </div>
+      <div>
+        <blockquote>«الأصل في العبادات التوقيف»</blockquote>
+        <div class="benefit-source">قاعدة شرعية</div>
+      </div>
+    </div>
+    <div class="benefit-actions">
+      <button class="round-action" id="shareBenefitBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.2M8.6 13.3l6.8 4.2"/></svg>
+        مشاركة
+      </button>
+      <button class="round-action" id="saveBenefitBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        <span>حفظ</span>
+      </button>
+    </div>
   </section>
 
-  <nav class="tabs" id="tabs">
-    <button data-sec="audio" class="active"><span class="n" id="n-audio">٠</span>الصوتيات</button>
-    <button data-sec="video"><span class="n" id="n-video">٠</span>الفيديو</button>
-    <button data-sec="pdf"><span class="n" id="n-pdf">٠</span>الكتب</button>
+  <section class="continue-card" id="continueCard" aria-live="polite"></section>
+
+  <nav class="section-cards" id="tabs" aria-label="أقسام الدروس">
+    <button type="button" data-sec="audio" class="section-card active">
+      <span class="sec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/><path d="M17 20h-3"/></svg></span>
+      <strong>الصوتيات</strong><span id="n-audio">جارٍ التحميل</span>
+    </button>
+    <button type="button" data-sec="video" class="section-card">
+      <span class="sec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m10 10 5 3-5 3z" fill="currentColor" stroke="none"/><path d="M8 3h8"/></svg></span>
+      <strong>المرئيات</strong><span id="n-video">جارٍ التحميل</span>
+    </button>
+    <button type="button" data-sec="pdf" class="section-card">
+      <span class="sec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z"/><path d="M12 6v14"/></svg></span>
+      <strong>الكتب</strong><span id="n-pdf">جارٍ التحميل</span>
+    </button>
   </nav>
 
-  <div class="tools">
-    <input id="search" type="search" placeholder="ابحث في هذا القسم...">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="search" type="search" placeholder="ابحث عن درس..." aria-label="ابحث عن درس في كل الأقسام">
   </div>
   <div class="tools" id="cats"></div>
 
+  <div class="section-head" id="lessonsHead">
+    <span class="head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span>
+    <div><h2 id="listTitle">الصوتيات</h2><p id="listSub">مرتبة حسب تسلسل الشرح</p></div>
+  </div>
   <section id="list"></section>
+
+  <div class="section-head">
+    <span class="head-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+    <div><h2>أضيف حديثًا</h2><p>أحدث الدروس الحقيقية على الموقع</p></div>
+  </div>
+  <section class="recent-list" id="recentList"></section>
+
+  <div class="section-head">
+    <span class="head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9.5 9a2.7 2.7 0 1 1 4.4 2c-1 .7-1.9 1.2-1.9 2.6"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></span>
+    <div><h2>سؤال اليوم</h2><p>من محتوى الدروس الحالية</p></div>
+  </div>
+  <section class="panel" id="quizCard"></section>
 </main>
 
-<main id="settingsView" class="settings" hidden>
-  <button class="btn back-btn" id="backBtn">→ رجوع للدروس</button>
+<main id="favoritesView" class="view" hidden>
+  <h2 class="page-title">المفضلة</h2>
+  <section id="savedBenefit"></section>
+  <section id="favList"></section>
+</main>
+
+<main id="notesView" class="view" hidden>
+  <h2 class="page-title">ملاحظاتي</h2>
+  <section class="panel">
+    <form class="note-form" id="noteForm">
+      <label for="noteText"><b>ملاحظة جديدة</b></label>
+      <textarea id="noteText" placeholder="اكتب فائدة أو نقطة تريد مراجعتها من الدرس..." maxlength="2000"></textarea>
+      <button class="btn primary" type="submit">حفظ الملاحظة</button>
+    </form>
+  </section>
+  <section id="notesList"></section>
+</main>
+
+<main id="settingsView" class="view settings" hidden>
+  <button class="btn back-btn" id="backBtn">→ رجوع للرئيسية</button>
   <h2>الإعدادات</h2>
 
   <section class="set-card">
@@ -192,6 +359,29 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <div class="designer">التواصل مع المصمم: <a href="tel:+201033512413" dir="ltr">201033512413</a> · <a href="https://wa.me/201033512413" target="_blank" rel="noopener">واتساب</a></div>
 </footer>
 
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <div class="bottom-nav-inner">
+    <button type="button" data-view="home" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+      الرئيسية
+    </button>
+    <button type="button" data-view="favorites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.9-8.5 10.9-8.5 10.9Z"/></svg>
+      المفضلة
+    </button>
+    <button type="button" data-view="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v4h4M8.5 15.5l5-5 2 2-5 5H8.5z"/></svg>
+      ملاحظاتي
+    </button>
+    <button type="button" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+      الإعدادات
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <dialog id="installDlg">
   <h3 style="margin-top:0">تثبيت التطبيق</h3>
   <p><b>أندرويد (كروم):</b> اضغط النقط الثلاث ⋮ أعلى المتصفح ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
@@ -207,9 +397,21 @@ const store = {
   set(k, v) { localStorage.setItem("abuAnas:" + k, JSON.stringify(v)); }
 };
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
-let lessons = [], academy = {}, section = "audio", category = "الكل", query = "";
+const SECTION_NAMES = {audio:"الصوتيات", video:"المرئيات", pdf:"الكتب"};
+const TYPE_NAMES = {audio:"صوتي", video:"مرئي", pdf:"كتاب"};
+let lessons = [], academy = {}, section = "audio", category = "الكل", query = "", currentView = "home";
 let done = store.get("done", {}), fav = store.get("fav", {}), pos = store.get("pos", {}), dur = store.get("dur", {});
+let lastPlayed = store.get("lastPlayed", "");
 let defaultSpeed = store.get("speed", 1);
+let toastTimer = null;
+
+function showToast(message){
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
 
 // المظهر وحجم الخط
 function applyTheme(t){
@@ -234,21 +436,31 @@ function renderSpeedSeg(){
 function setDefaultSpeed(s){ defaultSpeed = s; store.set("speed", s); renderSpeedSeg(); }
 renderSpeedSeg();
 
-// التنقل بين الدروس والإعدادات
-function showSettings(open){
-  $("#settingsView").hidden = !open;
-  $("#homeView").hidden = open;
-  if (open) renderProgress();
-  scrollTo({top: 0, behavior: "smooth"});
+// التنقل بين الصفحات من الشريط السفلي
+const VIEWS = {home:"#homeView", favorites:"#favoritesView", notes:"#notesView", settings:"#settingsView"};
+function showView(view, scroll = true){
+  currentView = VIEWS[view] ? view : "home";
+  for (const [name, selector] of Object.entries(VIEWS)) $(selector).hidden = name !== currentView;
+  document.querySelectorAll(".bottom-nav button").forEach(b => {
+    const active = b.dataset.view === currentView;
+    b.classList.toggle("active", active);
+    if (active) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if (currentView === "favorites") renderFavorites();
+  if (currentView === "notes") renderNotes();
+  if (currentView === "settings") renderProgress();
+  if (scroll) scrollTo({top: 0, behavior: "smooth"});
 }
-$("#settingsBtn").onclick = () => showSettings(true);
-$("#backBtn").onclick = () => showSettings(false);
+document.querySelectorAll(".bottom-nav button").forEach(b => b.onclick = () => showView(b.dataset.view));
+$("#backBtn").onclick = () => showView("home");
 
 $("#resetProgressBtn").onclick = () => {
   if (!confirm("متأكد؟ هيتمسح تقدم الاستماع والمفضلة من جهازك.")) return;
-  done = {}; fav = {}; pos = {}; dur = {};
+  done = {}; fav = {}; pos = {}; dur = {}; lastPlayed = "";
   for (const k of ["done","fav","pos","dur"]) store.set(k, {});
-  renderList(); renderProgress();
+  store.set("lastPlayed", "");
+  render();
+  if (currentView === "favorites") renderFavorites();
 };
 
 fetch("lessons.json").then(r => r.json()).then(data => {
@@ -262,23 +474,53 @@ fetch("lessons.json").then(r => r.json()).then(data => {
     .map(([k,v]) => `<a class="btn" href="${k==='email' ? 'mailto:'+esc(v) : esc(v)}" target="_blank" rel="noopener">${labels[k] || esc(k)}</a>`)
     .join("");
   render();
-}).catch(() => { $("#list").innerHTML = '<div class="empty">تعذّر تحميل الدروس. حدّث الصفحة.</div>'; });
+}).catch(() => {
+  $("#list").innerHTML = '<div class="empty">تعذّر تحميل الدروس. حدّث الصفحة.</div>';
+  $("#recentList").innerHTML = "";
+  renderContinue();
+});
 
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
   section = b.dataset.sec; category = "الكل"; query = ""; $("#search").value = "";
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x === b));
   render();
+  $("#lessonsHead").scrollIntoView({behavior:"smooth", block:"start"});
 });
-$("#search").oninput = (e) => { query = e.target.value.trim(); renderList(); };
+$("#search").oninput = (e) => {
+  query = e.target.value.trim();
+  if (currentView !== "home") showView("home", false);
+  render();
+};
+
+function countLabel(type, n){
+  const num = n.toLocaleString("ar-EG");
+  if (type === "pdf") return n === 1 ? "كتاب واحد" : `${num} كتب`;
+  if (n === 1) return "درس واحد";
+  if (n === 2) return "درسان";
+  return `${num} دروس`;
+}
 
 function render(){
   for (const s of ["audio","video","pdf"])
-    $("#n-" + s).textContent = lessons.filter(l => l.type === s).length.toLocaleString("ar-EG");
-  const cats = ["الكل", ...new Set(lessons.filter(l => l.type === section).map(l => l.category).filter(Boolean))];
+    $("#n-" + s).textContent = countLabel(s, lessons.filter(l => l.type === s).length);
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", !query && b.dataset.sec === section));
+
+  const categorySource = query ? lessons : lessons.filter(l => l.type === section);
+  const cats = ["الكل", ...new Set(categorySource.map(l => l.category).filter(Boolean))];
+  if (!cats.includes(category)) category = "الكل";
   $("#cats").innerHTML = cats.map(c =>
-    `<button class="chip ${c===category?'active':''}" data-cat="${c}">${c}</button>`).join("");
+    `<button class="chip ${c===category?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
   document.querySelectorAll("#cats .chip").forEach(b => b.onclick = () => { category = b.dataset.cat; render(); });
-  renderList(); renderProgress();
+
+  $("#listTitle").textContent = query ? "نتائج البحث" : SECTION_NAMES[section];
+  $("#listSub").textContent = query
+    ? "نتائج من كل الأقسام، ونوع كل درس مكتوب على بطاقته"
+    : "مرتبة حسب تسلسل الشرح";
+  renderList();
+  renderContinue();
+  renderRecent();
+  renderProgress();
+  renderBenefitState();
+  renderQuiz();
 }
 
 // التقدم للصوتيات فقط: الكتب والفيديو لا يدخلون في الحساب
@@ -295,43 +537,255 @@ function fmtTime(sec){
   const mm = h ? String(m).padStart(2,"0") : String(m);
   return (h ? h + ":" : "") + mm + ":" + String(s).padStart(2,"0");
 }
-function renderProgress(){
+function progressStats(){
   const audios = audioLessons();
-  const total = audios.length, finished = audios.filter(l => done[l.id]).length;
-  // النسبة العامة: متوسط تقدم كل درس صوتي (المكتمل ١٠٠٪ والجزئي بنسبته)
+  const total = audios.length;
+  const finished = audios.filter(l => done[l.id]).length;
   const pct = total ? Math.round(audios.reduce((sum,l) => sum + lessonPct(l), 0) / total) : 0;
-  $("#progText").textContent = pct.toLocaleString("ar-EG") + "٪";
-  $("#progBar").style.width = pct + "%";
+  return {total, finished, pct};
+}
+function renderProgress(){
+  const {total, finished, pct} = progressStats();
   const sub = total ? `أكملت ${finished.toLocaleString("ar-EG")} من ${total.toLocaleString("ar-EG")} درسًا صوتيًا` : "";
-  $("#progSub").textContent = sub;
   $("#setProgText").textContent = total
     ? `${sub}، وتقدمك العام في الصوتيات ${pct.toLocaleString("ar-EG")}٪. التقدم محسوب من الدروس الصوتية فقط ومحفوظ على جهازك.`
     : "تقدمك محسوب من الدروس الصوتية فقط ومحفوظ على جهازك.";
+  const line = $("#continueProgressLine");
+  if (line) line.innerHTML = `<span>تقدمك في الصوتيات</span><b>${pct.toLocaleString("ar-EG")}٪</b>`;
 }
+
+function continueCandidate(){
+  const audios = audioLessons();
+  const last = audios.find(l => l.id === lastPlayed && !done[l.id] && (pos[l.id] || 0) > 5);
+  if (last) return {lesson:last, mode:"resume"};
+  const started = audios.find(l => !done[l.id] && (pos[l.id] || 0) > 5);
+  if (started) return {lesson:started, mode:"resume"};
+  const next = audios.find(l => !done[l.id]);
+  if (next) return {lesson:next, mode:audios.some(l => done[l.id]) ? "next" : "start"};
+  return audios.length ? {lesson:audios[0], mode:"review"} : null;
+}
+
+function renderContinue(){
+  const box = $("#continueCard");
+  if (!box) return;
+  const candidate = continueCandidate();
+  const {pct} = progressStats();
+  if (!candidate){
+    box.innerHTML = `<div class="continue-top"><span class="play-badge">▶</span><h2>ابدأ التعلم</h2></div>
+      <div class="continue-meta">جارٍ تحميل الدروس...</div>`;
+    return;
+  }
+  const l = candidate.lesson;
+  const d = lessonDuration(l), p = Math.min(pos[l.id] || 0, d || pos[l.id] || 0), lessonPercent = lessonPct(l);
+  const heading = candidate.mode === "resume" ? "أكمل من حيث توقفت"
+    : candidate.mode === "next" ? "الدرس التالي في الشرح"
+    : candidate.mode === "review" ? "أكملت الدروس الصوتية"
+    : "ابدأ أول درس";
+  const button = candidate.mode === "resume" ? "أكمل"
+    : candidate.mode === "review" ? "راجع من الأول" : "ابدأ الدرس";
+  const meta = candidate.mode === "resume"
+    ? `وصلت إلى ${fmtTime(p)} من ${fmtTime(d)}`
+    : candidate.mode === "review"
+      ? "يمكنك مراجعة الدروس من أولها أو مشاهدة مختصراتها المرئية."
+      : `مدة الدرس ${fmtTime(d)}`;
+  box.innerHTML = `
+    <div class="continue-top">
+      <span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      <h2>${heading}</h2>
+    </div>
+    <div class="continue-layout">
+      <div>
+        <div class="continue-title">${esc(l.title)}</div>
+        <div class="bar" aria-label="تقدم هذا الدرس"><i style="width:${lessonPercent}%"></i></div>
+        <div class="continue-meta">${meta}</div>
+      </div>
+      <button class="gold-btn" type="button" data-continue="${l.id}">${button}</button>
+    </div>
+    <div class="progress-line" id="continueProgressLine"><span>تقدمك في الصوتيات</span><b>${pct.toLocaleString("ar-EG")}٪</b></div>`;
+  box.querySelector("[data-continue]").onclick = () => gotoLesson(l);
+}
+
+function recentLessons(){
+  const audios = audioLessons();
+  const videos = lessons.filter(l => l.type === "video");
+  const picks = [videos[videos.length - 1], audios[audios.length - 1], videos[videos.length - 2]];
+  return [...new Map(picks.filter(Boolean).map(l => [l.id, l])).values()];
+}
+function typeIcon(type){
+  if (type === "audio") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>';
+  if (type === "video") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m10 10 5 3-5 3z" fill="currentColor" stroke="none"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z"/><path d="M12 6v14"/></svg>';
+}
+function renderRecent(){
+  const box = $("#recentList");
+  if (!box) return;
+  const items = recentLessons();
+  box.innerHTML = items.length ? items.map(l => `
+    <button class="recent-card" type="button" data-recent="${l.id}">
+      <span class="recent-thumb"><span class="new-badge">جديد</span>${typeIcon(l.type)}</span>
+      <span>
+        <span class="type-badge">${TYPE_NAMES[l.type]}</span>${l.category ? `<span class="cat">${esc(l.category)}</span>` : ""}
+        <h3>${esc(l.title)}</h3>
+        <span class="recent-meta">${l.duration ? `المدة ${fmtTime(l.duration)}` : "افتح الدرس"}</span>
+      </span>
+      <span class="recent-arrow" aria-hidden="true">‹</span>
+    </button>`).join("")
+    : '<div class="empty">جارٍ تحميل أحدث الدروس...</div>';
+  box.querySelectorAll("[data-recent]").forEach(b => b.onclick = () =>
+    gotoLesson(lessons.find(l => l.id === b.dataset.recent)));
+}
+
+// فائدة اليوم: مشاركة وحفظ فعليان على الجهاز
+const BENEFIT_TEXT = "فائدة اليوم من أكاديمية أبو أنس: «الأصل في العبادات التوقيف» — قاعدة شرعية.";
+function renderBenefitState(){
+  const saved = !!store.get("dailyBenefitSaved", false);
+  const btn = $("#saveBenefitBtn");
+  if (!btn) return;
+  btn.classList.toggle("on", saved);
+  btn.setAttribute("aria-pressed", String(saved));
+  btn.querySelector("span").textContent = saved ? "محفوظة" : "حفظ";
+}
+$("#shareBenefitBtn").onclick = async () => {
+  const shareData = {title:"فائدة اليوم — أكاديمية أبو أنس", text:BENEFIT_TEXT, url:location.href};
+  try {
+    if (navigator.share) { await navigator.share(shareData); return; }
+    throw new Error("share unavailable");
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    try {
+      await navigator.clipboard.writeText(`${BENEFIT_TEXT}\n${location.href}`);
+      showToast("اتنسخت الفائدة، الصقها في أي مكان للمشاركة");
+    } catch {
+      showToast("تعذّرت المشاركة على هذا الجهاز");
+    }
+  }
+};
+$("#saveBenefitBtn").onclick = () => {
+  const saved = !store.get("dailyBenefitSaved", false);
+  store.set("dailyBenefitSaved", saved);
+  renderBenefitState();
+  if (currentView === "favorites") renderFavorites();
+  showToast(saved ? "اتحفظت الفائدة في المفضلة" : "اتشالت الفائدة من المحفوظة");
+};
+
+// سؤال اليوم من محتوى الدروس الحالية فقط
+const QUIZ_QUESTIONS = [
+  {
+    q:"من مصنّف كتاب «منهج السالكين وتوضيح الفقه في الدين»؟",
+    options:["عبد الرحمن بن ناصر السعدي","ابن تيمية","النووي","ابن القيم"],
+    answer:0,
+    explain:"الكتاب المعتمد في شرح الفقه على الموقع من تأليف الشيخ عبد الرحمن بن ناصر السعدي رحمه الله."
+  },
+  {
+    q:"الدرسان الصوتيان الأول والثاني من مدخل علم الفقه يقدّمان نبذة عن من؟",
+    options:["الأئمة الأربعة","الخلفاء الراشدين","أصحاب السنن","المفسرين"],
+    answer:0,
+    explain:"عنوان الدرسين: «نبذة عن الأئمة الأربعة»."
+  },
+  {
+    q:"أي نوعين من الخلاف وردا في درس تكملة اختلاف العلماء؟",
+    options:["الخلاف السائغ وخلاف التنوع","خلاف الأصول وخلاف الفروع فقط","الخلاف اللفظي وخلاف القراءات","خلاف الرواية وخلاف الدراية"],
+    answer:0,
+    explain:"تناولت التكملة الخلاف السائغ وخلاف التنوع ضمن أسباب اختلاف العلماء."
+  },
+  {
+    q:"فيديو مختصر شرح الدرس الثاني مرتبط على الموقع بأي درسين صوتيين؟",
+    options:["الدرسين الأول والثاني","الدرس الثالث فقط","الدرس الرابع وتكملته","لا يرتبط بأي درس صوتي"],
+    answer:0,
+    explain:"المختصر يشمل الدرسين الأول والثاني، لذلك يظهر زره بجانب كليهما."
+  }
+];
+function todayKey(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function todaysQuestion(){
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const day = Math.floor((now - start) / 86400000);
+  return {index: day % QUIZ_QUESTIONS.length, question: QUIZ_QUESTIONS[day % QUIZ_QUESTIONS.length]};
+}
+function renderQuiz(){
+  const box = $("#quizCard");
+  if (!box) return;
+  const {index, question} = todaysQuestion();
+  const saved = store.get("quiz", {});
+  const answered = saved.date === todayKey() && saved.qIndex === index && Number.isInteger(saved.answer);
+  box.innerHTML = `
+    <h3 style="margin:0;line-height:1.8">${esc(question.q)}</h3>
+    <div class="quiz-options">
+      ${question.options.map((option, i) => {
+        const cls = answered && i === question.answer ? "correct" : answered && i === saved.answer ? "wrong" : "";
+        return `<button class="quiz-option ${cls}" type="button" data-quiz="${i}" ${answered ? "disabled" : ""}>${esc(option)}</button>`;
+      }).join("")}
+    </div>
+    <div class="quiz-feedback" ${answered ? "" : "hidden"}>
+      ${answered ? `<b>${saved.answer === question.answer ? "إجابة صحيحة، أحسنت." : "إجابة غير صحيحة."}</b><br>${esc(question.explain)}<br><span style="color:var(--muted)">سؤال جديد غدًا بإذن الله.</span>` : ""}
+    </div>`;
+  box.querySelectorAll("[data-quiz]").forEach(b => b.onclick = () => {
+    const answer = Number(b.dataset.quiz);
+    store.set("quiz", {date:todayKey(), qIndex:index, answer});
+    renderQuiz();
+  });
+}
+
+// ملاحظاتي: محفوظة على جهاز الطالب
+function renderNotes(){
+  const notes = store.get("notes", []);
+  const box = $("#notesList");
+  box.innerHTML = notes.length ? notes.map(n => `
+    <article class="note-item">
+      <p>${esc(n.text)}</p>
+      <div class="note-meta">
+        <span>${new Date(n.created).toLocaleString("ar-EG", {dateStyle:"medium", timeStyle:"short"})}</span>
+        <button class="btn danger" type="button" data-note-delete="${n.id}">حذف</button>
+      </div>
+    </article>`).join("")
+    : '<div class="empty">لسه ما كتبتش ملاحظات.<br>اكتب أول فائدة من درس اليوم واحفظها هنا.</div>';
+  box.querySelectorAll("[data-note-delete]").forEach(b => b.onclick = () => {
+    store.set("notes", store.get("notes", []).filter(n => String(n.id) !== b.dataset.noteDelete));
+    renderNotes();
+    showToast("اتحذفت الملاحظة");
+  });
+}
+$("#noteForm").onsubmit = (e) => {
+  e.preventDefault();
+  const input = $("#noteText");
+  const text = input.value.trim();
+  if (!text) { showToast("اكتب الملاحظة أولًا"); input.focus(); return; }
+  const notes = store.get("notes", []);
+  notes.unshift({id:Date.now(), text, created:new Date().toISOString()});
+  store.set("notes", notes);
+  input.value = "";
+  renderNotes();
+  showToast("اتحفظت الملاحظة على جهازك");
+};
 
 function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-function listenHtml(l){
+function listenHtml(l, ctx){
   const d = lessonDuration(l), p = done[l.id] ? d : (pos[l.id] || 0), pct = lessonPct(l);
-  if (!d && !p) return `<div class="listen" id="listen-${l.id}"></div>`;
-  return `<div class="listen" id="listen-${l.id}">
+  if (!d && !p) return `<div class="listen" id="listen-${ctx}-${l.id}" data-listen-for="${l.id}"></div>`;
+  return `<div class="listen" id="listen-${ctx}-${l.id}" data-listen-for="${l.id}">
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="meta"><span>${done[l.id] ? "✓ أكملت هذا الدرس" : p > 5 ? "وصلت إلى " + fmtTime(p) + " من " + fmtTime(d) : "مدة الدرس " + fmtTime(d)}</span><span>${pct.toLocaleString("ar-EG")}٪</span></div>
   </div>`;
 }
 function refreshListen(l){
-  const el = document.getElementById("listen-" + l.id);
-  if (el) el.outerHTML = listenHtml(l);
+  document.querySelectorAll(`[data-listen-for="${l.id}"]`).forEach(el => {
+    const ctx = el.id.replace(`listen-`, "").replace(`-${l.id}`, "");
+    el.outerHTML = listenHtml(l, ctx);
+  });
 }
 
 // الانتقال إلى درس مرتبط في قسم آخر وفتحه مباشرة
 // (من الدرس الصوتي إلى فيديوه المختصر، ومن الفيديو إلى الشرح الصوتي)
 function gotoLesson(l){
   if (!l) return;
+  showView("home", false);
   section = l.type; category = "الكل"; query = ""; $("#search").value = "";
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x.dataset.sec === section));
   render();
-  openLesson(l);
+  openLesson(l, "list");
 }
 
 // أزرار الرجوع من الفيديو إلى الشرح الصوتي؛ لو الفيديو يلخّص أكثر من درس
@@ -345,53 +799,96 @@ function audioLinkButtons(video){
   }).join("");
 }
 
-function renderList(){
-  let items = lessons.filter(l => l.type === section)
-    .filter(l => category === "الكل" || l.category === category)
-    .filter(l => !query || (l.title + " " + (l.description||"")).includes(query))
-    .sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0));
-  if (!items.length){
-    $("#list").innerHTML = `<div class="empty">لسه ما فيش دروس هنا.<br>تابعنا، الدروس الجديدة بتنزل أول بأول.</div>`;
-    return;
-  }
-  $("#list").innerHTML = items.map(l => `
-    <article class="card ${l.pinned?'pinned':''}" id="card-${l.id}">
+function cardHtml(l, ctx, showType){
+  return `
+    <article class="card ${l.pinned?'pinned':''}" id="card-${ctx}-${l.id}">
+      ${showType ? `<span class="type-badge">${TYPE_NAMES[l.type]}</span>` : ""}
       ${l.pinned ? '<span class="badge">مثبّت أولًا</span>' : ''}
       ${l.category ? `<span class="cat">${esc(l.category)}</span>` : ''}
       <h3>${esc(l.title)}</h3>
       ${l.description ? `<p class="desc">${esc(l.description)}</p>` : ''}
-      ${l.type==='audio' ? listenHtml(l) : ''}
+      ${l.type==='audio' ? listenHtml(l, ctx) : ''}
       <div class="actions">
         <button class="btn primary" data-open="${l.id}">${l.type==='pdf' ? 'اقرأ الكتاب' : l.type==='video' ? 'شاهد الدرس' : (pos[l.id] > 5 && !done[l.id] ? 'أكمل الاستماع' : 'استمع للدرس')}</button>
         ${l.type==='audio' && l.pdf ? `<a class="btn pdf-btn" href="${esc(l.pdf)}" target="_blank" rel="noopener" title="افتح PDF الشرح" aria-label="افتح PDF الشرح">PDF الشرح</a>` : ''}
         ${l.type==='audio' && l.summaryVideo && lessons.some(v => v.id === l.summaryVideo && v.type === 'video') ? `<button class="btn video-btn" data-video-link="${l.summaryVideo}" title="شاهد الفيديو المختصر لهذا الدرس">▶ فيديو مختصر</button>` : ''}
         ${l.type==='video' ? audioLinkButtons(l) : ''}
-        ${l.type==='pdf' ? `<a class="btn" href="${l.file}" download>تنزيل</a>` : ''}
+        ${l.type==='pdf' ? `<a class="btn" href="${esc(l.file)}" download>تنزيل</a>` : ''}
         ${l.type==='audio' ? `<button class="btn ${done[l.id]?'on':''}" data-done="${l.id}">${done[l.id] ? '✓ أكملته' : 'علّم كمكتمل'}</button>` : ''}
         <button class="btn ${fav[l.id]?'on':''}" data-fav="${l.id}">${fav[l.id] ? '★ في المفضلة' : '☆ مفضلة'}</button>
       </div>
-      <div class="player" id="player-${l.id}" hidden></div>
-    </article>`).join("");
-
-  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openLesson(lessons.find(l => l.id === b.dataset.open)));
-  document.querySelectorAll("[data-video-link]").forEach(b => b.onclick = () => gotoLesson(lessons.find(l => l.id === b.dataset.videoLink)));
-  document.querySelectorAll("[data-audio-link]").forEach(b => b.onclick = () => gotoLesson(lessons.find(l => l.id === b.dataset.audioLink)));
-  document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
-    const l = lessons.find(x => x.id === b.dataset.done);
-    done[l.id] = !done[l.id]; store.set("done", done);
-    if (!done[l.id] && lessonDuration(l) && (pos[l.id]||0) >= lessonDuration(l) - 5){ pos[l.id] = 0; store.set("pos", pos); }
-    renderList(); renderProgress();
-  });
-  document.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => { fav[b.dataset.fav] = !fav[b.dataset.fav]; store.set("fav", fav); renderList(); });
+      <div class="player" id="player-${ctx}-${l.id}" hidden></div>
+    </article>`;
 }
 
-function openLesson(l){
-  const box = $("#player-" + l.id);
+function bindCards(container, ctx){
+  container.querySelectorAll("[data-open]").forEach(b => b.onclick = () =>
+    openLesson(lessons.find(l => l.id === b.dataset.open), ctx));
+  container.querySelectorAll("[data-video-link]").forEach(b => b.onclick = () =>
+    gotoLesson(lessons.find(l => l.id === b.dataset.videoLink)));
+  container.querySelectorAll("[data-audio-link]").forEach(b => b.onclick = () =>
+    gotoLesson(lessons.find(l => l.id === b.dataset.audioLink)));
+  container.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
+    const l = lessons.find(x => x.id === b.dataset.done);
+    done[l.id] = !done[l.id]; store.set("done", done);
+    if (!done[l.id] && lessonDuration(l) && (pos[l.id]||0) >= lessonDuration(l) - 5){
+      pos[l.id] = 0; store.set("pos", pos);
+    }
+    render();
+    if (currentView === "favorites") renderFavorites();
+  });
+  container.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => {
+    fav[b.dataset.fav] = !fav[b.dataset.fav]; store.set("fav", fav);
+    render();
+    if (currentView === "favorites") renderFavorites();
+  });
+}
+
+function renderCards(container, items, ctx, showType, emptyHtml){
+  container.innerHTML = items.length
+    ? items.map(l => cardHtml(l, ctx, showType)).join("")
+    : emptyHtml;
+  bindCards(container, ctx);
+}
+
+function renderList(){
+  const searching = !!query;
+  let items = lessons
+    .filter(l => searching || l.type === section)
+    .filter(l => category === "الكل" || l.category === category)
+    .filter(l => !query || (l.title + " " + (l.description||"") + " " + (l.category||"")).includes(query))
+    .sort((a,b) => searching ? 0 : (b.pinned?1:0) - (a.pinned?1:0));
+  renderCards($("#list"), items, "list", searching,
+    `<div class="empty">${searching ? "لا توجد دروس مطابقة لبحثك." : "لسه ما فيش دروس هنا.<br>تابعنا، الدروس الجديدة بتنزل أول بأول."}</div>`);
+}
+
+function renderFavorites(){
+  const savedBenefit = !!store.get("dailyBenefitSaved", false);
+  $("#savedBenefit").innerHTML = savedBenefit ? `
+    <section class="benefit" aria-label="فائدة محفوظة">
+      <div class="benefit-tag">فائدة محفوظة</div>
+      <div class="benefit-main">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.5h6c0-1.1.3-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg>
+        </div>
+        <div><blockquote>«الأصل في العبادات التوقيف»</blockquote><div class="benefit-source">قاعدة شرعية</div></div>
+      </div>
+    </section>` : "";
+  const items = lessons.filter(l => fav[l.id]);
+  renderCards($("#favList"), items, "fav", true,
+    '<div class="empty">لسه ما فيش دروس في المفضلة.<br>اضغط «☆ مفضلة» تحت أي درس وسيظهر هنا.</div>');
+}
+
+function openLesson(l, ctx = "list"){
+  if (!l) return;
+  const box = document.getElementById(`player-${ctx}-${l.id}`);
+  if (!box) return;
   if (!box.hidden){ box.hidden = true; box.innerHTML = ""; return; }
   document.querySelectorAll(".player").forEach(p => { p.hidden = true; p.innerHTML = ""; });
   box.hidden = false;
   if (l.type === "audio"){
-    box.innerHTML = `<audio controls preload="metadata" src="${l.file}"></audio>
+    lastPlayed = l.id; store.set("lastPlayed", lastPlayed);
+    box.innerHTML = `<audio controls preload="metadata" src="${esc(l.file)}"></audio>
       <div class="speeds">السرعة: ${SPEEDS.map(s=>`<button data-speed="${s}" class="${s===defaultSpeed?'active':''}">${s}×</button>`).join("")}</div>`;
     const a = box.querySelector("audio");
     a.playbackRate = defaultSpeed;
@@ -401,21 +898,25 @@ function openLesson(l){
       refreshListen(l);
     });
     let lastSave = 0;
+    a.addEventListener("play", () => {
+      lastPlayed = l.id; store.set("lastPlayed", lastPlayed);
+    });
     a.addEventListener("timeupdate", () => {
       pos[l.id] = a.currentTime;
       if (a.duration && a.currentTime / a.duration >= 0.95 && !done[l.id]){
         done[l.id] = true; store.set("done", done);
-        const btn = document.querySelector(`[data-done="${l.id}"]`);
-        if (btn){ btn.classList.add("on"); btn.textContent = "✓ أكملته"; }
+        document.querySelectorAll(`[data-done="${l.id}"]`).forEach(btn => {
+          btn.classList.add("on"); btn.textContent = "✓ أكملته";
+        });
       }
       refreshListen(l); renderProgress();
       if (Date.now() - lastSave > 3000){ lastSave = Date.now(); store.set("pos", pos); }
     });
-    a.addEventListener("pause", () => store.set("pos", pos));
+    a.addEventListener("pause", () => { store.set("pos", pos); renderContinue(); });
     a.addEventListener("ended", () => {
       done[l.id] = true; pos[l.id] = a.duration || pos[l.id];
       store.set("done", done); store.set("pos", pos);
-      refreshListen(l); renderProgress();
+      refreshListen(l); renderProgress(); renderContinue();
     });
     box.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
       a.playbackRate = parseFloat(b.dataset.speed);
@@ -427,12 +928,16 @@ function openLesson(l){
     const yt = String(l.file).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
     box.innerHTML = yt
       ? `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen style="height:56vw;max-height:420px"></iframe>`
-      : `<video controls playsinline src="${l.file}"></video>`;
+      : `<video controls playsinline src="${esc(l.file)}"></video>`;
   } else {
-    box.innerHTML = `<iframe src="${l.file}" title="${esc(l.title)}"></iframe>`;
+    box.innerHTML = `<iframe src="${esc(l.file)}" title="${esc(l.title)}"></iframe>`;
   }
   box.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
+
+renderBenefitState();
+renderQuiz();
+renderNotes();
 
 // تثبيت التطبيق: الشريط ظاهر دائمًا بالنص الكامل «ثبّت التطبيق»،
 // ويختفي فقط عندما يعمل الموقع مثبتًا كتطبيق مستقل فعلًا.
