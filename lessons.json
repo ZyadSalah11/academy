@@ -37,6 +37,17 @@
     },
     {
       "category": "فقه",
+      "description": "",
+      "file": "media/fiqh-intro-3.m4a",
+      "id": "fiqh-intro-3",
+      "pinned": false,
+      "published": true,
+      "title": "مدخل علم الفقه: نبذة عن الأئمة الأربعة (٣)",
+      "type": "audio",
+      "duration": 3543
+    },
+    {
+      "category": "فقه",
       "description": "الكتاب المعتمد لشرح الفقه، للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.",
       "file": "books/manhaj-al-salikin.pdf",
       "id": "manhaj-al-salikin",
