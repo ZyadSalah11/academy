@@ -58,7 +58,19 @@
       "published": true,
       "title": "مدخل الفقه (٤): أنواع الخلاف وسبب اختلاف العلماء",
       "type": "audio",
-      "duration": 2804
+      "duration": 2804,
+      "pdf": "books/fiqh-intro-4.pdf"
+    },
+    {
+      "category": "فقه",
+      "description": "",
+      "file": "media/fiqh-intro-4-continuation.m4a",
+      "id": "fiqh-intro-4-continuation",
+      "pinned": false,
+      "published": true,
+      "title": "مدخل الفقه (٤): تكملة اختلاف العلماء",
+      "type": "audio",
+      "duration": 1870
     },
     {
       "category": "فقه",
@@ -81,6 +93,17 @@
       "title": "مدخل الفقه (٣): فيديو أنيميشن — نبذة عن حياة المصنف",
       "type": "video",
       "duration": 1397
+    },
+    {
+      "category": "فقه",
+      "description": "",
+      "file": "media/fiqh-intro-4-video.mp4",
+      "id": "fiqh-intro-4-video",
+      "pinned": false,
+      "published": true,
+      "title": "مدخل الفقه (٤): فيديو شرح — أنواع الخلاف وسبب اختلاف العلماء",
+      "type": "video",
+      "duration": 1562
     },
     {
       "category": "فقه",
