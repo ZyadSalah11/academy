@@ -196,6 +196,98 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   .recent-thumb{width:72px;height:72px}
   .recent-arrow{display:none}
 }
+
+/* ===== ترقية التصميم: مظاهر ثلاثية ولمسات تطبيق ===== */
+html[data-theme="night"]{
+  --bg:#041a16; --card:#082b25; --card2:#0b382f; --text:#f2ead2; --muted:#b8c9c2; --border:#1d5a4f;
+  --chip:#0b382f; --shadow:0 12px 30px rgba(0,0,0,.32);
+}
+html[data-theme="emerald"]{
+  --bg:#06382c; --card:#0a4a3a; --card2:#0d5a46; --text:#f4eed8; --muted:#c4dccf; --border:#1e7a5f;
+  --chip:#0d5a46; --shadow:0 12px 30px rgba(0,0,0,.30);
+}
+html[data-theme="paper"]{
+  --bg:#f7f1e2; --card:#fffdf6; --card2:#f1e8d2; --text:#22332e; --muted:#6b7a72; --border:#e0d3ae;
+  --chip:#f1e8d2; --shadow:0 10px 28px rgba(7,51,45,.10);
+}
+html[data-theme="night"] .bar,html[data-theme="emerald"] .bar{background:#041a16}
+html[data-theme="night"] .btn.pdf-btn,html[data-theme="emerald"] .btn.pdf-btn{color:#e8c766}
+html[data-theme="night"] .btn.video-btn,html[data-theme="emerald"] .btn.video-btn{color:#5fc9bc}
+html[data-theme="night"] .btn.danger,html[data-theme="emerald"] .btn.danger{background:#3a1d1a;border-color:#6e3530;color:#f0b8b1}
+html[data-theme="night"] footer .dua,html[data-theme="emerald"] footer .dua{color:#5fc9bc}
+html[data-theme="paper"] .play-badge{color:#8a6d14;border-color:#8a6d14}
+html[data-theme="paper"] .section-card .sec-icon{color:#8a6d14}
+body{background:
+  radial-gradient(circle at 85% -5%,rgba(232,199,102,.14),transparent 26rem),
+  radial-gradient(circle at 0% 30%,rgba(14,107,99,.18),transparent 24rem),
+  var(--bg)}
+.top-actions{position:absolute;top:16px;left:16px;display:flex;gap:10px;z-index:2}
+.top-actions button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(232,199,102,.45);background:rgba(4,26,22,.55);color:var(--gold2);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.top-actions button svg{width:22px;height:22px}
+.top-actions .dot{position:absolute;top:9px;inset-inline-end:11px;width:9px;height:9px;border-radius:50%;background:var(--gold2)}
+.top-actions button{position:relative}
+.chip.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;border-color:var(--gold);font-weight:800}
+.continue-card{background:linear-gradient(150deg,#0a3a32,#06231f 70%);color:#f2ead2;border:1px solid rgba(232,199,102,.4)}
+.continue-card .continue-meta{color:#b8c9c2}
+.continue-card .bar{background:rgba(255,255,255,.14)}
+.continue-card .progress-line{border-top-color:rgba(232,199,102,.25);color:#b8c9c2}
+.wave{display:flex;align-items:center;gap:3px;height:38px;margin:10px 0 2px;direction:ltr}
+.wave i{flex:1;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:99px;opacity:.85;min-height:4px}
+.benefit{background:linear-gradient(145deg,#123f35,#071f1a 75%);color:#f2ead2;border:1.5px solid rgba(232,199,102,.55)}
+.benefit-source{color:var(--gold2)}
+.benefit-icon{background:rgba(232,199,102,.14);color:var(--gold2)}
+.round-action{background:rgba(255,255,255,.07);border-color:rgba(232,199,102,.4);color:#f2ead2}
+.round-action.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;border-color:var(--gold)}
+.section-card .sec-icon{width:58px;height:58px;margin:0 auto;border:1.5px solid rgba(201,162,39,.55);border-radius:18px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.bottom-nav-inner{grid-template-columns:repeat(5,1fr)}
+.bottom-nav button{font-size:.8em}
+.mini-player{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:856px;margin:0 auto;background:linear-gradient(145deg,#0b3d34,#06231f);border:1px solid rgba(232,199,102,.5);border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:12px;color:#f2ead2;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.mini-player[hidden]{display:none!important}
+.mini-player .mp-btn{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;display:grid;place-items:center;cursor:pointer}
+.mini-player .mp-btn svg{width:20px;height:20px}
+.mini-player .mp-main{flex:1;min-width:0;cursor:pointer}
+.mini-player .mp-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95em}
+.mini-player .mp-bar{height:5px;background:rgba(255,255,255,.16);border-radius:99px;margin-top:6px;overflow:hidden}
+.mini-player .mp-bar i{display:block;height:100%;background:var(--gold2);border-radius:99px;width:0}
+.mini-player .mp-wave{display:flex;align-items:center;gap:2.5px;height:26px;direction:ltr;flex:0 0 auto}
+.mini-player .mp-wave i{width:3px;background:var(--gold2);border-radius:99px;height:8px}
+.mini-player.playing .mp-wave i{animation:mpwave 1s ease-in-out infinite alternate}
+.mini-player .mp-wave i:nth-child(2n){animation-delay:.18s}.mini-player .mp-wave i:nth-child(3n){animation-delay:.36s}
+@keyframes mpwave{from{height:6px}to{height:24px}}
+.mini-player .mp-close{background:transparent;border:0;color:#b8c9c2;font-size:20px;cursor:pointer;padding:4px}
+.profile-card{display:flex;gap:14px;align-items:center}
+.profile-card img{width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;padding:4px;border:2px solid var(--gold)}
+.profile-card h3{margin:0 0 3px}
+.profile-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.profile-stats span{border:1px solid var(--border);background:var(--chip);border-radius:14px;padding:8px 14px;font-size:.92em}
+.profile-stats b{color:var(--gold)}
+html[data-theme="paper"] .profile-stats b,html[data-theme="light"] .profile-stats b{color:#8a6d14}
+.theme-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme-card{border:2px solid var(--border);background:var(--chip);color:var(--text);border-radius:18px;padding:10px;cursor:pointer;text-align:center;font-weight:700}
+.theme-card.active{border-color:var(--gold);outline:2px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.theme-prev{height:64px;border-radius:12px;margin-bottom:8px;position:relative;overflow:hidden}
+.theme-prev::before{content:"";position:absolute;inset:10px 12px auto;height:10px;border-radius:99px;background:rgba(232,199,102,.75)}
+.theme-prev::after{content:"";position:absolute;inset:30px 12px auto;height:22px;border-radius:8px;background:rgba(255,255,255,.16)}
+.theme-prev.night{background:linear-gradient(160deg,#082b25,#041a16)}
+.theme-prev.paper{background:linear-gradient(160deg,#fff8e8,#eadfc2)}
+.theme-prev.paper::after{background:rgba(7,51,45,.14)}
+.theme-prev.emerald{background:linear-gradient(160deg,#0d5a46,#06382c)}
+.font-range{width:100%;accent-color:var(--gold);height:36px}
+.font-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.9em}
+.seg button.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;border-color:var(--gold)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:0}
+.toggle-row .t-title{font-weight:700}
+.toggle-row .t-sub{color:var(--muted);font-size:.88em;line-height:1.7;margin-top:2px}
+.switch{position:relative;width:56px;height:32px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .track{position:absolute;inset:0;border-radius:99px;background:var(--chip);border:1px solid var(--border);transition:.2s;cursor:pointer}
+.switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked + .track{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+.switch input:checked + .track::after{transform:translateX(-24px)}
+[dir="rtl"] .switch input:checked + .track::after{transform:translateX(-24px)}
+.storage-bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:8px}
+.storage-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
 </style>
 </head>
 <body>
@@ -204,6 +296,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <path d="M18 190V118h28V92h18V58l10-28 10 28v34h18v26h34V96c0-24 16-34 28-52 12 18 28 28 28 52v22h34V92h18V58l10-28 10 28v34h18v26h28v72z"/>
     <path d="M74 30h4v28h-4zM252 30h4v28h-4zM162 18h4v28h-4z"/>
   </svg>
+  <div class="top-actions">
+    <button type="button" id="topSearchBtn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+    <button type="button" id="topRecentBtn" aria-label="أحدث الدروس"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></button>
+  </div>
   <div class="hero-inner">
     <div class="logo-row">
       <img class="logo" src="icons/logo.png" alt="شعار أكاديمية أبو أنس">
@@ -301,29 +397,58 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <h2>الإعدادات</h2>
 
   <section class="set-card">
-    <h3>المظهر</h3>
+    <div class="profile-card">
+      <img src="icons/logo.png" alt="شعار أكاديمية أبو أنس">
+      <div>
+        <h3>تقدم طالب العلم</h3>
+        <p style="margin:0">تقدمك وملاحظاتك ومفضلتك محفوظة على جهازك، بلا حساب ولا تسجيل دخول.</p>
+      </div>
+    </div>
+    <div class="profile-stats" id="profileStats"></div>
+  </section>
+
+  <section class="set-card">
+    <h3>مظهر التطبيق</h3>
     <p>اختر المظهر اللي يريح عينك، وبيتحفظ على جهازك.</p>
-    <div class="seg" id="themeSeg">
-      <button data-theme-val="light">☀️ فاتح</button>
-      <button data-theme-val="dark">🌙 داكن</button>
+    <div class="theme-cards" id="themeSeg">
+      <button type="button" class="theme-card" data-theme-val="night"><span class="theme-prev night"></span>ليلي</button>
+      <button type="button" class="theme-card" data-theme-val="paper"><span class="theme-prev paper"></span>ورقي</button>
+      <button type="button" class="theme-card" data-theme-val="emerald"><span class="theme-prev emerald"></span>زمردي</button>
     </div>
   </section>
 
   <section class="set-card">
     <h3>حجم الخط</h3>
     <p>كبّر أو صغّر خط الدروس حسب راحتك في القراءة.</p>
-    <div class="seg" id="fontSeg">
-      <button data-font-val="14px">صغير</button>
-      <button data-font-val="16px">متوسط</button>
-      <button data-font-val="18px">كبير</button>
-      <button data-font-val="20px">كبير جدًا</button>
-    </div>
+    <input class="font-range" id="fontRange" type="range" min="14" max="20" step="2" value="16" aria-label="حجم خط القراءة">
+    <div class="font-labels"><span>أصغر</span><span id="fontVal">متوسط</span><span>أكبر</span></div>
+    <p style="margin-top:8px">القرآن الكريم والعلوم الشرعية</p>
   </section>
 
   <section class="set-card">
     <h3>سرعة التشغيل الافتراضية</h3>
     <p>السرعة اللي يبدأ بيها كل درس صوتي، وتقدر تغيّرها من المشغّل نفسه.</p>
     <div class="seg" id="speedSeg"></div>
+  </section>
+
+  <section class="set-card">
+    <h3>التشغيل والتنزيل</h3>
+    <div class="toggle-row">
+      <div><div class="t-title">التشغيل بالخلفية</div><div class="t-sub">يظهر الدرس في إشعارات الهاتف وتتحكم فيه وانت برّه التطبيق.</div></div>
+      <label class="switch"><input type="checkbox" id="bgToggle"><span class="track"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div><div class="t-title">التحميل عبر Wi-Fi فقط</div><div class="t-sub">ينبّهك قبل فتح فيديو أو PDF وانت على بيانات الهاتف.</div></div>
+      <label class="switch"><input type="checkbox" id="wifiToggle"><span class="track"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div><div class="t-title">المشغّل المصغّر</div><div class="t-sub">شريط صغير أسفل الشاشة يكمّل معاك وانت بتتنقل بين الصفحات.</div></div>
+      <label class="switch"><input type="checkbox" id="miniToggle" checked><span class="track"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div style="flex:1"><div class="t-title">المساحة المستخدمة على جهازك</div><div class="t-sub" id="storageText">جارٍ الحساب...</div>
+      <div class="storage-bar"><i id="storageBar"></i></div></div>
+    </div>
   </section>
 
   <section class="set-card">
@@ -363,6 +488,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.9-8.5 10.9-8.5 10.9Z"/></svg>
       المفضلة
     </button>
+    <button type="button" data-view="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z"/><path d="M12 6v14"/></svg>
+      المكتبة
+    </button>
     <button type="button" data-view="notes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v4h4M8.5 15.5l5-5 2 2-5 5H8.5z"/></svg>
       ملاحظاتي
@@ -373,6 +502,16 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     </button>
   </div>
 </nav>
+
+<div class="mini-player" id="miniPlayer" hidden>
+  <button class="mp-btn" id="mpToggle" type="button" aria-label="تشغيل أو إيقاف"></button>
+  <div class="mp-main" id="mpMain" title="ارجع إلى الدرس">
+    <div class="mp-title" id="mpTitle"></div>
+    <div class="mp-bar"><i id="mpBarFill"></i></div>
+  </div>
+  <div class="mp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="mp-close" id="mpClose" type="button" aria-label="إخفاء المشغّل المصغّر">×</button>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -409,17 +548,24 @@ function showToast(message){
 
 // المظهر وحجم الخط
 function applyTheme(t){
+  if (t === "dark") t = "night";
+  if (t === "light") t = "paper";
+  if (!["night","paper","emerald"].includes(t)) t = "night";
   document.documentElement.dataset.theme = t; store.set("theme", t);
   document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("active", b.dataset.themeVal === t));
 }
+const FONT_LABELS = {"14px":"صغير","16px":"متوسط","18px":"كبير","20px":"كبير جدًا"};
 function applyFont(f){
+  if (!FONT_LABELS[f]) f = "16px";
   document.documentElement.style.setProperty("--fs", f); store.set("font", f);
-  document.querySelectorAll("#fontSeg button").forEach(b => b.classList.toggle("active", b.dataset.fontVal === f));
+  const range = $("#fontRange"), label = $("#fontVal");
+  if (range) range.value = parseInt(f, 10);
+  if (label) label.textContent = FONT_LABELS[f];
 }
-applyTheme(store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+applyTheme(store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper"));
 applyFont(store.get("font", "16px"));
 document.querySelectorAll("#themeSeg button").forEach(b => b.onclick = () => applyTheme(b.dataset.themeVal));
-document.querySelectorAll("#fontSeg button").forEach(b => b.onclick = () => applyFont(b.dataset.fontVal));
+$("#fontRange").oninput = (e) => applyFont(e.target.value + "px");
 
 // سرعة التشغيل الافتراضية
 function renderSpeedSeg(){
@@ -442,11 +588,58 @@ function showView(view, scroll = true){
   });
   if (currentView === "favorites") renderFavorites();
   if (currentView === "notes") renderNotes();
-  if (currentView === "settings") renderProgress();
+  if (currentView === "settings") { renderProgress(); renderProfileStats(); renderStorage(); }
   if (scroll) scrollTo({top: 0, behavior: "smooth"});
 }
-document.querySelectorAll(".bottom-nav button").forEach(b => b.onclick = () => showView(b.dataset.view));
+document.querySelectorAll(".bottom-nav button").forEach(b => b.onclick = () => {
+  if (b.dataset.view === "library"){
+    showView("home", false);
+    section = "pdf"; category = "الكل"; query = ""; $("#search").value = "";
+    render();
+    document.querySelectorAll(".bottom-nav button").forEach(x => x.classList.toggle("active", x === b));
+    $("#lessonsHead").scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+  showView(b.dataset.view);
+});
+$("#topSearchBtn").onclick = () => { showView("home", false); $("#search").scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(() => $("#search").focus(), 350); };
+$("#topRecentBtn").onclick = () => { showView("home", false); $("#recentList").scrollIntoView({behavior:"smooth", block:"start"}); showToast("أحدث الدروس على الموقع"); };
 $("#backBtn").onclick = () => showView("home");
+
+// إعدادات التشغيل والتنزيل
+let bgPlay = store.get("bgPlay", true), wifiOnly = store.get("wifiOnly", false), miniOn = store.get("miniOn", true);
+$("#bgToggle").checked = bgPlay; $("#wifiToggle").checked = wifiOnly; $("#miniToggle").checked = miniOn;
+$("#bgToggle").onchange = (e) => { bgPlay = e.target.checked; store.set("bgPlay", bgPlay); };
+$("#wifiToggle").onchange = (e) => { wifiOnly = e.target.checked; store.set("wifiOnly", wifiOnly); };
+$("#miniToggle").onchange = (e) => { miniOn = e.target.checked; store.set("miniOn", miniOn); if (!miniOn) $("#miniPlayer").hidden = true; };
+function wifiGuard(){
+  if (!wifiOnly) return true;
+  const c = navigator.connection;
+  if (c && (c.type === "cellular" || /slow-2g|2g|3g/.test(c.effectiveType || "")))
+    return confirm("انت على بيانات الهاتف، والتحميل عبر Wi-Fi فقط مفعّل. تفتح الملف برضه؟");
+  return true;
+}
+async function renderStorage(){
+  const text = $("#storageText"), bar = $("#storageBar");
+  if (!text) return;
+  try {
+    const est = await navigator.storage.estimate();
+    const usedMb = (est.usage || 0) / 1048576, quotaMb = (est.quota || 0) / 1048576;
+    text.textContent = quotaMb
+      ? `المستخدم ${usedMb.toFixed(1)} ميجا من مساحة المتصفح المتاحة`
+      : `المستخدم ${usedMb.toFixed(1)} ميجا`;
+    if (bar) bar.style.width = quotaMb ? Math.min(100, usedMb / quotaMb * 100) + "%" : "0";
+  } catch { text.textContent = "تعذّر حساب المساحة على هذا الجهاز"; }
+}
+function renderProfileStats(){
+  const box = $("#profileStats");
+  if (!box) return;
+  const {total, finished} = progressStats();
+  const notesCount = store.get("notes", []).length;
+  const favCount = lessons.filter(l => fav[l.id]).length + savedHadiths().length;
+  const num = (n) => n.toLocaleString("ar-EG");
+  box.innerHTML = `<span>دروس مكتملة <b>${num(finished)} من ${num(total)}</b></span><span>ملاحظات <b>${num(notesCount)}</b></span><span>في المفضلة <b>${num(favCount)}</b></span>`;
+}
 
 $("#resetProgressBtn").onclick = () => {
   if (!confirm("متأكد؟ هيتمسح تقدم الاستماع والمفضلة من جهازك.")) return;
@@ -589,6 +782,7 @@ function renderContinue(){
     <div class="continue-layout">
       <div>
         <div class="continue-title">${esc(l.title)}</div>
+        <div class="wave" aria-hidden="true">${[14,26,38,22,34,18,30,40,24,36,16,28,38,20,32,14,26,34,22,30].map(h => `<i style="height:${h}px"></i>`).join("")}</div>
         <div class="bar" aria-label="تقدم هذا الدرس"><i style="width:${lessonPercent}%"></i></div>
         <div class="continue-meta">${meta}</div>
       </div>
@@ -802,6 +996,7 @@ function bindCards(container, ctx){
     gotoLesson(lessons.find(l => l.id === b.dataset.videoLink)));
   container.querySelectorAll("[data-audio-link]").forEach(b => b.onclick = () =>
     gotoLesson(lessons.find(l => l.id === b.dataset.audioLink)));
+  container.querySelectorAll(".pdf-btn").forEach(a => a.onclick = (e) => { if (!wifiGuard()) e.preventDefault(); });
   container.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
     const l = lessons.find(x => x.id === b.dataset.done);
     done[l.id] = !done[l.id]; store.set("done", done);
@@ -864,8 +1059,37 @@ function renderFavorites(){
     '<div class="empty">لسه ما فيش دروس في المفضلة.<br>اضغط «☆ مفضلة» تحت أي درس وسيظهر هنا.</div>');
 }
 
+let currentAudio = null, currentAudioLesson = null;
+const MP_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const MP_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+function updateMiniPlayer(){
+  const mp = $("#miniPlayer");
+  if (!currentAudio || !miniOn){ mp.hidden = true; return; }
+  mp.hidden = false;
+  mp.classList.toggle("playing", !currentAudio.paused);
+  $("#mpToggle").innerHTML = currentAudio.paused ? MP_PLAY : MP_PAUSE;
+  $("#mpTitle").textContent = currentAudioLesson ? currentAudioLesson.title : "";
+  const d = currentAudio.duration || 0;
+  $("#mpBarFill").style.width = d ? (currentAudio.currentTime / d * 100) + "%" : "0";
+}
+$("#mpToggle").onclick = () => { if (!currentAudio) return; currentAudio.paused ? currentAudio.play().catch(()=>{}) : currentAudio.pause(); };
+$("#mpClose").onclick = () => { $("#miniPlayer").hidden = true; };
+$("#mpMain").onclick = () => { if (currentAudio) currentAudio.scrollIntoView({behavior:"smooth", block:"center"}); };
+function setMediaSession(l, a){
+  if (!bgPlay || !("mediaSession" in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: l.title, artist: "أكاديمية أبو أنس",
+      artwork: [{src: "icons/icon-512.png", sizes: "512x512", type: "image/png"}]
+    });
+    navigator.mediaSession.setActionHandler("play", () => a.play().catch(()=>{}));
+    navigator.mediaSession.setActionHandler("pause", () => a.pause());
+  } catch {}
+}
+
 function openLesson(l, ctx = "list"){
   if (!l) return;
+  if ((l.type === "video" || l.type === "pdf") && !wifiGuard()) return;
   const box = document.getElementById(`player-${ctx}-${l.id}`);
   if (!box) return;
   if (!box.hidden){ box.hidden = true; box.innerHTML = ""; return; }
@@ -876,6 +1100,7 @@ function openLesson(l, ctx = "list"){
     box.innerHTML = `<audio controls preload="metadata" src="${esc(l.file)}"></audio>
       <div class="speeds">السرعة: ${SPEEDS.map(s=>`<button data-speed="${s}" class="${s===defaultSpeed?'active':''}">${s}×</button>`).join("")}</div>`;
     const a = box.querySelector("audio");
+    currentAudio = a; currentAudioLesson = l;
     a.playbackRate = defaultSpeed;
     a.addEventListener("loadedmetadata", () => {
       dur[l.id] = a.duration; store.set("dur", dur);
@@ -885,6 +1110,8 @@ function openLesson(l, ctx = "list"){
     let lastSave = 0;
     a.addEventListener("play", () => {
       lastPlayed = l.id; store.set("lastPlayed", lastPlayed);
+      currentAudio = a; currentAudioLesson = l;
+      setMediaSession(l, a); updateMiniPlayer();
     });
     a.addEventListener("timeupdate", () => {
       pos[l.id] = a.currentTime;
@@ -894,10 +1121,10 @@ function openLesson(l, ctx = "list"){
           btn.classList.add("on"); btn.textContent = "✓ أكملته";
         });
       }
-      refreshListen(l); renderProgress();
+      refreshListen(l); renderProgress(); updateMiniPlayer();
       if (Date.now() - lastSave > 3000){ lastSave = Date.now(); store.set("pos", pos); }
     });
-    a.addEventListener("pause", () => { store.set("pos", pos); renderContinue(); });
+    a.addEventListener("pause", () => { store.set("pos", pos); renderContinue(); updateMiniPlayer(); });
     a.addEventListener("ended", () => {
       done[l.id] = true; pos[l.id] = a.duration || pos[l.id];
       store.set("done", done); store.set("pos", pos);
