@@ -94,6 +94,17 @@
   {
    "category": "فقه",
    "description": "",
+   "file": "media/tahara-2.m4a",
+   "id": "tahara-2",
+   "pinned": false,
+   "published": true,
+   "title": "بداية الفقه: شرح درس الطهارة (٢)",
+   "type": "audio",
+   "duration": 2679
+  },
+  {
+   "category": "فقه",
+   "description": "",
    "file": "media/fiqh-intro-2-summary.mp4",
    "id": "fiqh-intro-2-summary",
    "pinned": false,
