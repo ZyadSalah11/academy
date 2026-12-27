@@ -101,7 +101,8 @@
    "title": "بداية الفقه: شرح درس الطهارة (٢)",
    "type": "audio",
    "duration": 2679,
-   "pdf": "books/tahara-2.pdf"
+   "pdf": "books/tahara-2.pdf",
+   "summaryVideo": "tahara-2-video"
   },
   {
    "category": "فقه",
@@ -157,6 +158,17 @@
    "title": "بداية الفقه: فيديو مختصر شرح درس الطهارة (١)",
    "type": "video",
    "duration": 1239
+  },
+  {
+   "category": "فقه",
+   "description": "",
+   "file": "media/tahara-2-video.mp4",
+   "id": "tahara-2-video",
+   "pinned": false,
+   "published": true,
+   "title": "بداية الفقه: فيديو مختصر شرح درس الطهارة (٢)",
+   "type": "video",
+   "duration": 662
   },
   {
    "category": "فقه",
