@@ -1213,6 +1213,8 @@ installBtn.onclick = doInstall;
 $("#installBtn2").onclick = doInstall;
 addEventListener("appinstalled", () => installBar.classList.remove("show"));
 
+
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
