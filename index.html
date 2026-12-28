@@ -694,7 +694,7 @@ $("#resetProgressBtn").onclick = () => {
   if (currentView === "favorites") renderFavorites();
 };
 
-fetch("lessons.json").then(r => r.json()).then(data => {
+fetch("lessons.json?v="+Date.now(),{cache:"no-store"}).then(r => r.json()).then(data => {
   lessons = (data.lessons || []).filter(l => l.published !== false && l.file);
   academy = data.academy || {};
   if (academy.about) $("#aboutText").textContent = academy.about;
