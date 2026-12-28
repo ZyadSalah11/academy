@@ -139,6 +139,30 @@ html[data-theme="dark"] .btn.danger{background:#3a1d1a;border-color:#6e3530;colo
 .listen .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.82em;margin-top:6px;line-height:1.7}
 .player{margin-top:12px}
 .player audio,.player video{width:100%}
+/* المشغّل الصوتي المحسّن */
+.ap{background:linear-gradient(160deg,rgba(20,90,74,.35),rgba(4,26,21,.55));border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:16px 14px 14px;margin-top:6px}
+.ap-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ap-pct{background:rgba(212,175,55,.16);color:var(--gold2,#e8c766);border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:2px 10px;font-weight:700;direction:ltr}
+.ap-seek{width:100%;direction:ltr;accent-color:#d4af37;height:28px;cursor:pointer}
+.ap-times{display:flex;justify-content:space-between;align-items:center;direction:ltr;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.92em;margin:2px 2px 10px}
+.ap-times .ap-cur{color:var(--gold2,#e8c766);font-weight:700}
+.ap-times .ap-rem{direction:rtl}
+.ap-row{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr;flex-wrap:wrap}
+.ap-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:16px;min-width:58px;height:54px;padding:0 12px;cursor:pointer;font-weight:700;font-size:1em}
+.ap-btn:active{transform:scale(.96)}
+.ap-play{width:72px;height:72px;border-radius:50%;border:0;background:linear-gradient(180deg,var(--gold2,#e8c766),var(--gold,#d4af37));color:#231a02;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(212,175,55,.35)}
+.ap-play svg{width:30px;height:30px}
+.ap-mark{border-color:rgba(212,175,55,.6);color:var(--gold2,#e8c766)}
+.ap-marks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ap-marks:empty{display:none}
+.ap-marks button{border:1px solid rgba(212,175,55,.45);background:transparent;color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer;direction:ltr}
+.ap-chapters{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.ap-chapters h4{margin:0 0 10px;font-size:1em}
+.ap-chapters .ch{display:flex;gap:8px;flex-wrap:wrap}
+.ap-chapters button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer}
+.ap-chapters button.active{border-color:var(--gold,#d4af37);color:var(--gold2,#e8c766);font-weight:700}
+.ap-chapters button b{direction:ltr;display:inline-block;margin-inline-end:6px;color:var(--gold2,#e8c766)}
+
 .player video{border-radius:14px;background:#000;max-height:72vh}
 .player iframe{width:100%;height:70vh;border:1px solid var(--border);border-radius:12px;background:#fff}
 .speeds{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;font-size:.82em;color:var(--muted)}
@@ -553,6 +577,7 @@ html[data-theme="night"] .gold-btn,html[data-theme="night"] #installBtn{box-shad
     <div class="mp-title" id="mpTitle"></div>
     <div class="mp-bar"><i id="mpBarFill"></i></div>
   </div>
+  <button class="mp-fwd" id="mpFwd" type="button" title="تقديم 10 ثوانٍ" style="border:1px solid rgba(232,199,102,.5);background:transparent;color:#f2ead2;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700;direction:ltr">+10</button>
   <div class="mp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <button class="mp-close" id="mpClose" type="button" aria-label="إخفاء المشغّل المصغّر">×</button>
 </div>
@@ -1117,6 +1142,7 @@ function updateMiniPlayer(){
   $("#mpBarFill").style.width = d ? (currentAudio.currentTime / d * 100) + "%" : "0";
 }
 $("#mpToggle").onclick = () => { if (!currentAudio) return; currentAudio.paused ? currentAudio.play().catch(()=>{}) : currentAudio.pause(); };
+$("#mpFwd").onclick = () => { if (currentAudio) currentAudio.currentTime = Math.min(currentAudio.duration || currentAudio.currentTime + 10, currentAudio.currentTime + 10); };
 $("#mpClose").onclick = () => { $("#miniPlayer").hidden = true; };
 $("#mpMain").onclick = () => { if (currentAudio) currentAudio.scrollIntoView({behavior:"smooth", block:"center"}); };
 function setMediaSession(l, a){
@@ -1141,8 +1167,23 @@ function openLesson(l, ctx = "list"){
   box.hidden = false;
   if (l.type === "audio"){
     lastPlayed = l.id; store.set("lastPlayed", lastPlayed);
-    box.innerHTML = `<audio controls preload="metadata" src="${esc(l.file)}"></audio>
-      <div class="speeds">السرعة: ${SPEEDS.map(s=>`<button data-speed="${s}" class="${s===defaultSpeed?'active':''}">${s}×</button>`).join("")}</div>`;
+    const marks = store.get("marks", {});
+    const chapters = Array.isArray(l.chapters) ? l.chapters : [];
+    box.innerHTML = `<audio preload="metadata" src="${esc(l.file)}" hidden></audio>
+      <div class="ap">
+        <div class="ap-top"><span class="ap-pct" data-ap-pct>0%</span><span>مشغّل الدرس</span></div>
+        <input class="ap-seek" data-ap-seek type="range" min="0" max="1000" value="0" aria-label="تقديم الصوت">
+        <div class="ap-times"><span class="ap-cur" data-ap-cur>0:00</span><span class="ap-rem">المتبقي <b data-ap-rem style="direction:ltr;display:inline-block">0:00</b></span><span data-ap-dur>0:00</span></div>
+        <div class="ap-row">
+          <button class="ap-btn" data-ap-speed title="سرعة التشغيل">${defaultSpeed}×</button>
+          <button class="ap-btn" data-ap-back title="رجوع 10 ثوانٍ">-10</button>
+          <button class="ap-play" data-ap-play aria-label="تشغيل أو إيقاف"></button>
+          <button class="ap-btn" data-ap-fwd title="تقديم 10 ثوانٍ">+10</button>
+          <button class="ap-btn ap-mark" data-ap-mark title="حفظ علامة عند هذا الموضع">علامة</button>
+        </div>
+        <div class="ap-marks" data-ap-marks></div>
+        ${chapters.length ? `<div class="ap-chapters"><h4>الانتقال السريع لمحاور الدرس:</h4><div class="ch">${chapters.map((c,i)=>`<button data-ap-ch="${i}"><b>${fmtTime(c.t)}</b>${esc(c.title)}</button>`).join("")}</div></div>` : ""}
+      </div>`;
     const a = box.querySelector("audio");
     currentAudio = a; currentAudioLesson = l;
     a.playbackRate = defaultSpeed;
@@ -1174,11 +1215,45 @@ function openLesson(l, ctx = "list"){
       store.set("done", done); store.set("pos", pos);
       refreshListen(l); renderProgress(); renderContinue();
     });
-    box.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
-      a.playbackRate = parseFloat(b.dataset.speed);
+    const seek = box.querySelector("[data-ap-seek]"), playBtn = box.querySelector("[data-ap-play]");
+    const speedBtn = box.querySelector("[data-ap-speed]"), marksBox = box.querySelector("[data-ap-marks]");
+    let seeking = false;
+    function renderMarks(){
+      const list = marks[l.id] || [];
+      marksBox.innerHTML = list.map((t,i)=>`<button data-mark-i="${i}" title="اذهب إلى العلامة">🔖 ${fmtTime(t)}</button>`).join("");
+      marksBox.querySelectorAll("[data-mark-i]").forEach(b => b.onclick = () => { a.currentTime = list[Number(b.dataset.markI)]; a.play().catch(()=>{}); });
+    }
+    function paintPlayer(){
+      const d = a.duration || l.duration || 0, cur = a.currentTime || 0;
+      if (!seeking) seek.value = d ? Math.round(cur / d * 1000) : 0;
+      box.querySelector("[data-ap-cur]").textContent = fmtTime(cur);
+      box.querySelector("[data-ap-dur]").textContent = fmtTime(d);
+      box.querySelector("[data-ap-rem]").textContent = fmtTime(Math.max(0, d - cur));
+      box.querySelector("[data-ap-pct]").textContent = (d ? Math.round(cur / d * 100) : 0) + "%";
+      playBtn.innerHTML = a.paused ? MP_PLAY : MP_PAUSE;
+      box.querySelectorAll("[data-ap-ch]").forEach((b,i)=>{
+        const next = chapters[i+1] ? chapters[i+1].t : Infinity;
+        b.classList.toggle("active", cur >= chapters[i].t && cur < next);
+      });
+    }
+    playBtn.onclick = () => { a.paused ? a.play().catch(()=>{}) : a.pause(); };
+    box.querySelector("[data-ap-back]").onclick = () => { a.currentTime = Math.max(0, a.currentTime - 10); paintPlayer(); };
+    box.querySelector("[data-ap-fwd]").onclick = () => { a.currentTime = Math.min(a.duration || a.currentTime + 10, a.currentTime + 10); paintPlayer(); };
+    speedBtn.onclick = () => {
+      const i = SPEEDS.indexOf(a.playbackRate);
+      a.playbackRate = SPEEDS[(i + 1) % SPEEDS.length];
       setDefaultSpeed(a.playbackRate);
-      box.querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("active", x === b));
-    });
+      speedBtn.textContent = a.playbackRate + "×";
+    };
+    box.querySelector("[data-ap-mark]").onclick = () => {
+      marks[l.id] = [...new Set([...(marks[l.id] || []), Math.floor(a.currentTime)])].sort((x,y)=>x-y);
+      store.set("marks", marks); renderMarks(); showToast("اتحفظت علامة عند " + fmtTime(a.currentTime));
+    };
+    seek.addEventListener("input", () => { seeking = true; const d = a.duration || 0; if (d) box.querySelector("[data-ap-cur]").textContent = fmtTime(seek.value / 1000 * d); });
+    seek.addEventListener("change", () => { const d = a.duration || 0; if (d) a.currentTime = seek.value / 1000 * d; seeking = false; paintPlayer(); });
+    box.querySelectorAll("[data-ap-ch]").forEach(b => b.onclick = () => { a.currentTime = chapters[Number(b.dataset.apCh)].t; a.play().catch(()=>{}); });
+    ["loadedmetadata","timeupdate","play","pause","ended","seeked"].forEach(ev => a.addEventListener(ev, paintPlayer));
+    renderMarks(); paintPlayer();
     a.play().catch(()=>{});
   } else if (l.type === "video"){
     const yt = String(l.file).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
