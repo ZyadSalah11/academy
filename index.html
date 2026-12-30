@@ -436,11 +436,6 @@ html[data-theme="night"] .gold-btn,html[data-theme="night"] #installBtn{box-shad
   </div>
   <section id="list"></section>
 
-  <div class="section-head">
-    <span class="head-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
-    <div><h2>أضيف حديثًا</h2><p>أحدث الدروس الحقيقية على الموقع</p></div>
-  </div>
-  <section class="recent-list" id="recentList"></section>
 
 </main>
 
@@ -674,7 +669,7 @@ document.querySelectorAll(".bottom-nav button").forEach(b => b.onclick = () => {
   showView(b.dataset.view);
 });
 $("#topSearchBtn").onclick = () => { showView("home", false); $("#search").scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(() => $("#search").focus(), 350); };
-$("#topRecentBtn").onclick = () => { showView("home", false); $("#recentList").scrollIntoView({behavior:"smooth", block:"start"}); showToast("أحدث الدروس على الموقع"); };
+$("#topRecentBtn").onclick = () => { showView("home", false); $("#list").scrollIntoView({behavior:"smooth", block:"start"}); };
 $("#backBtn").onclick = () => showView("home");
 
 // إعدادات التشغيل والتنزيل
@@ -734,7 +729,7 @@ fetch("lessons.json?v="+Date.now(),{cache:"no-store"}).then(r => r.json()).then(
   render();
 }).catch(() => {
   $("#list").innerHTML = '<div class="empty">تعذّر تحميل الدروس. حدّث الصفحة.</div>';
-  $("#recentList").innerHTML = "";
+  const _rl=$("#recentList"); if(_rl) _rl.innerHTML = "";
   renderContinue();
 });
 
@@ -875,7 +870,7 @@ function typeIcon(type){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z"/><path d="M12 6v14"/></svg>';
 }
 function renderRecent(){
-  const box = $("#recentList");
+  const box = $("#recentList"); if(!box) return;
   if (!box) return;
   const items = recentLessons();
   box.innerHTML = items.length ? items.map(l => `
