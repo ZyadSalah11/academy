@@ -800,7 +800,8 @@
           "title": "خاتمة الدرس"
         }
       ],
-      "pdf": "books/tahara-4.pdf"
+      "pdf": "books/tahara-4.pdf",
+      "pdf2": "books/tahara-4-slides.pdf"
     },
     {
       "category": "فقه",
