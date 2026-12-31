@@ -1045,6 +1045,7 @@ function cardHtml(l, ctx, showType){
       <div class="actions">
         <button class="btn primary" data-open="${l.id}">${l.type==='pdf' ? 'اقرأ الكتاب' : l.type==='video' ? 'شاهد الدرس' : (pos[l.id] > 5 && !done[l.id] ? 'أكمل الاستماع' : 'استمع للدرس')}</button>
         ${l.type==='audio' && l.pdf ? `<a class="btn pdf-btn" href="${esc(l.pdf)}" target="_blank" rel="noopener" title="افتح PDF الشرح" aria-label="افتح PDF الشرح">PDF الشرح</a>` : ''}
+        ${l.type==='audio' && l.pdf2 ? `<a class="btn pdf-btn" href="${esc(l.pdf2)}" target="_blank" rel="noopener" title="افتح PDF الشرائح" aria-label="افتح PDF الشرائح">PDF الشرائح</a>` : ''}
         ${l.type==='audio' && l.summaryVideo && lessons.some(v => v.id === l.summaryVideo && v.type === 'video') ? `<button class="btn video-btn" data-video-link="${l.summaryVideo}" title="شاهد الفيديو المختصر لهذا الدرس">▶ فيديو مختصر</button>` : ''}
         ${l.type==='video' ? audioLinkButtons(l) : ''}
         ${l.type==='pdf' ? `<a class="btn" href="${esc(l.file)}" download>تنزيل</a>` : ''}
